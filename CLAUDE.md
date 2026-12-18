@@ -46,7 +46,7 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - O TikTok só libera resposta automática para conta comercial (exige CNPJ). O ManyChat no TikTok exige o plano Pro: não use a API dele.
 - **Ponte Instagram:** o Instagram profissional (grátis) responde sozinho pela Meta Business Suite (Caixa de entrada → Automações → palavra-chave PLANNER/LINK com o link da Kiwify). Guia para os donos: `Instagram_ponte_configuracao.md` (fora deste repositório).
 - Chamada dos vídeos: no Instagram, "Manda PLANNER no direct"; no TikTok, "Link no Instagram, no ícone do perfil: manda PLANNER lá".
-- Agende cada vídeo também como Reel no Instagram pela Metricool assim que a conta estiver conectada (confira com `getBrandSettings`). Conta os dois no limite de 20 posts.
+- Instagram conectado na Metricool: @plannerfinanceiro27. Agende cada vídeo também como Reel (`instagramData.type` REEL, **`isAiGenerated: true`**), às 12h (ou 19h), com "Manda PLANNER no direct" na legenda. TikTok e Instagram contam juntos no limite de 20 posts.
 - Mensagens e comentários do TikTok: liste na rotina diária com resposta pronta para os donos copiarem.
 - Nunca use ferramentas que entram na conta por login ou robô (ex. ReplyTok): risco de banimento.
 
