@@ -1,0 +1,46 @@
+# Operação do Planner Financeiro 2027
+
+Produto: Planner Financeiro 2027 (planilha + PDF), R$ 14,90 na Kiwify (checkout https://pay.kiwify.com.br/y6PR0N3).
+Venda pelo TikTok com vídeos curtos narrados. Os donos falam português: responda sempre em português do Brasil.
+
+## Onde está cada coisa
+- `videos/` — MP4 finais. O repositório é **público** porque a Metricool baixa os vídeos pelo link raw:
+  `https://raw.githubusercontent.com/plannerfinanceiro49-svg/planner-videos/main/videos/<Nome>.mp4`
+- `producao/rv/` — projeto Remotion (1080x1920, 30 fps). `scripts_data.py` guarda os roteiros: cada cena é `(texto na tela, texto falado, tipo, params)`. Os números falados vão por extenso.
+- `producao/cb_tts.py` — narração "Voz 1" (Chatterbox multilíngue + referência `refs/ref_faber.wav`), conferida pelo Whisper.
+- `producao/check_ends.py` — confere se alguma frase terminou cortada.
+- **Nunca** coloque aqui a planilha, o PDF ou os scripts que geram o produto: o repositório é público e o produto é pago.
+
+## Preparar o ambiente (se a sessão começar sem ele)
+```
+cd producao && uv venv -p 3.11 .venv && VIRTUAL_ENV=.venv uv pip install -r requirements.txt --index-strategy unsafe-best-match
+cd rv && npm ci
+```
+Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e download-r2.pytorch.org. Use `HF_HUB_DISABLE_XET=1`.
+
+## Produzir um vídeo
+1. Adicione o roteiro em `producao/rv/scripts_data.py` (chave em minúsculas, ex. `"dia5"`). Tipos de cena: hook, stat, question, bars, phone (params img/imgW/panX/panY), comment, cta, stack, months, check, debt, rank.
+2. Narração: `cd producao/rv && HF_HUB_DISABLE_XET=1 ../.venv/bin/python make_voice_cb.py <chave>` (gera `public/<chave>/voice.wav`, `data.json` e reescreve `src/data.ts`).
+3. Registre a composição em `src/Root.tsx`.
+4. Confira: `../.venv/bin/python ../check_ends.py <chave>` (nenhuma frase "CORTADA?" acima de ~0,5) e transcreva o vídeo com faster-whisper para comparar com o roteiro. Frase ruim: `fix_line.py <chave> <índice> "<palavra obrigatória>"`.
+5. Renderize: `npx remotion render src/index.ts <Id> ../../videos/<Id>.mp4 --codec=h264 --crf=20 --concurrency=4` (com `--browser-executable=/opt/pw-browsers/chromium` se existir).
+6. Olhe quadros do vídeo (ffmpeg) antes de publicar: texto cortado, palavras grudadas, números errados.
+
+## Agendar (Metricool)
+- Marca `blogId` 9036034, fuso America/Sao_Paulo, rede `tiktok`.
+- Sempre: `privacyOption` PUBLIC_TO_EVERYONE, **`isAigc: true`** (voz de IA; regra do TikTok, os donos aceitaram) e **`commercialContentOwnBrand: true`** (vende produto próprio). `title` é obrigatório.
+- Horários: use `getBestTimeToPostByNetwork`; até agora os picos são 10h, 12h e 18h.
+- O plano grátis da Metricool aceita no máximo 20 posts agendados ao mesmo tempo.
+
+## Rotina semanal (domingo à noite)
+1. Números: `getAnalyticsDataByMetrics` (TKEV07 seguidores, TKEV12 views, TKEV09 visitas ao perfil; por vídeo TKPO02, 05, 07, 08, 09, 10, 13, 23).
+2. Tendências: Apify (gasto máximo de US$ 1 por semana do plano grátis de US$ 5) e Google Trends Brasil.
+3. Decida 4 ou 5 vídeos da semana: 2 de dor, 2 de meta, 1 de prova (a planilha na tela). Gancho com número nos 2 primeiros segundos, 25 a 45 s.
+4. Produza, confira, faça commit em `videos/`, dê push na `main` e agende.
+5. O painel "Central de operações" (artifact `fc37906e-e021-433e-9552-e984c3c57b61`) lê a Metricool ao vivo; atualize nele só o que for estático (tendências, próximos vídeos, metas).
+6. Mande aos donos um resumo curto: o que funcionou, o que muda, o que eles precisam fazer.
+
+## Regras
+- Nada de depoimento inventado, resultado prometido ou número sem fonte. Exemplos aparecem marcados como exemplo.
+- Tráfego pago só quando um vídeo orgânico passar de 10 mil views e as vendas já pagarem o teste; custo máximo de R$ 11 por venda (sobra por venda: R$ 11,07).
+- Não publique dados pessoais dos donos em vídeos, legendas, commits ou páginas.
