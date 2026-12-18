@@ -36,16 +36,19 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 1. Números: `getAnalyticsDataByMetrics` (TKEV07 seguidores, TKEV12 views, TKEV09 visitas ao perfil; por vídeo TKPO02, 05, 07, 08, 09, 10, 13, 23).
 2. Tendências: Apify (gasto máximo de US$ 1 por semana do plano grátis de US$ 5) e Google Trends Brasil.
 3. Mantenha 1 vídeo por dia agendado para os próximos 3 dias. Mistura de cada 5: 2 de dor, 2 de meta, 1 de prova (a planilha na tela). Gancho com número nos 2 primeiros segundos, 25 a 45 s.
-   Comentários: leia os das últimas 48 h com a Apify (`apidojo/tiktok-comments-scraper`, até 300 por dia) e liste o que precisa de resposta humana. O ManyChat cuida das respostas automáticas e do link por mensagem.
+   Comentários: leia os das últimas 48 h com a Apify (`apidojo/tiktok-comments-scraper`, até 300 por dia) e liste o que precisa de resposta humana. A resposta automática do link fica no Instagram (veja abaixo).
    Tendências (Apify + Google Trends) só aos domingos. Gasto da Apify: pare de coletar comentários acima de US$ 4 no mês.
 4. Produza, confira, faça commit em `videos/`, dê push na `main` e agende.
 5. O painel "Central de operações" (artifact `fc37906e-e021-433e-9552-e984c3c57b61`) lê a Metricool ao vivo; atualize nele só o que for estático (tendências, próximos vídeos, metas).
 6. Mande aos donos um resumo curto: o que funcionou, o que muda, o que eles precisam fazer.
 
-## ManyChat (plano grátis, sem API)
-- No TikTok o ManyChat só dispara por mensagem direta. Palavra-chave: **PLANNER** (também LINK, QUERO, PREÇO, QUANTO).
-- Chamada dos vídeos novos: "Manda PLANNER no direct que eu te envio o link" (na fala final e na legenda). Não peça "comenta EU" esperando resposta automática.
-- A API do ManyChat exige o plano Pro: não tente usá-la.
+## Mensagens automáticas (sem CNPJ, sem API)
+- O TikTok só libera resposta automática para conta comercial (exige CNPJ). O ManyChat no TikTok exige o plano Pro: não use a API dele.
+- **Ponte Instagram:** o Instagram profissional (grátis) responde sozinho pela Meta Business Suite (Caixa de entrada → Automações → palavra-chave PLANNER/LINK com o link da Kiwify). Guia para os donos: `Instagram_ponte_configuracao.md` (fora deste repositório).
+- Chamada dos vídeos: no Instagram, "Manda PLANNER no direct"; no TikTok, "Link no Instagram, no ícone do perfil: manda PLANNER lá".
+- Agende cada vídeo também como Reel no Instagram pela Metricool assim que a conta estiver conectada (confira com `getBrandSettings`). Conta os dois no limite de 20 posts.
+- Mensagens e comentários do TikTok: liste na rotina diária com resposta pronta para os donos copiarem.
+- Nunca use ferramentas que entram na conta por login ou robô (ex. ReplyTok): risco de banimento.
 
 ## Regras
 - Nada de depoimento inventado, resultado prometido ou número sem fonte. Exemplos aparecem marcados como exemplo.
