@@ -32,10 +32,12 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - Horários: use `getBestTimeToPostByNetwork`; até agora os picos são 10h, 12h e 18h.
 - O plano grátis da Metricool aceita no máximo 20 posts agendados ao mesmo tempo.
 
-## Rotina semanal (domingo à noite)
+## Rotina diária (20h34, horário de São Paulo)
 1. Números: `getAnalyticsDataByMetrics` (TKEV07 seguidores, TKEV12 views, TKEV09 visitas ao perfil; por vídeo TKPO02, 05, 07, 08, 09, 10, 13, 23).
 2. Tendências: Apify (gasto máximo de US$ 1 por semana do plano grátis de US$ 5) e Google Trends Brasil.
-3. Decida 4 ou 5 vídeos da semana: 2 de dor, 2 de meta, 1 de prova (a planilha na tela). Gancho com número nos 2 primeiros segundos, 25 a 45 s.
+3. Mantenha 1 vídeo por dia agendado para os próximos 3 dias. Mistura de cada 5: 2 de dor, 2 de meta, 1 de prova (a planilha na tela). Gancho com número nos 2 primeiros segundos, 25 a 45 s.
+   Comentários: leia os das últimas 48 h com a Apify (`apidojo/tiktok-comments-scraper`, até 300 por dia) e liste o que precisa de resposta humana. O ManyChat cuida das respostas automáticas e do link por mensagem.
+   Tendências (Apify + Google Trends) só aos domingos. Gasto da Apify: pare de coletar comentários acima de US$ 4 no mês.
 4. Produza, confira, faça commit em `videos/`, dê push na `main` e agende.
 5. O painel "Central de operações" (artifact `fc37906e-e021-433e-9552-e984c3c57b61`) lê a Metricool ao vivo; atualize nele só o que for estático (tendências, próximos vídeos, metas).
 6. Mande aos donos um resumo curto: o que funcionou, o que muda, o que eles precisam fazer.
