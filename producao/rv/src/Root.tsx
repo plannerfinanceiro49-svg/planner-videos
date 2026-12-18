@@ -1,0 +1,20 @@
+import { Composition } from "remotion";
+import { PlannerVideo } from "./Video";
+import { salario, parcelas, rotativo, desafio } from "./data";
+
+const FPS = 30;
+const vids = [
+  { id: "Salario", data: salario, voice: "salario/voice.wav" },
+  { id: "Parcelas", data: parcelas, voice: "parcelas/voice.wav" },
+  { id: "Rotativo", data: rotativo, voice: "rotativo/voice.wav" },
+  { id: "Desafio", data: desafio, voice: "desafio/voice.wav" },
+];
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    {vids.map((v) => (
+      <Composition key={v.id} id={v.id} component={PlannerVideo} fps={FPS} width={1080} height={1920}
+        durationInFrames={Math.ceil((v.data.durationMs / 1000) * FPS)} defaultProps={{ data: v.data, voice: v.voice }} />
+    ))}
+  </>
+);
