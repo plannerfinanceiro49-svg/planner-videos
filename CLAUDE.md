@@ -42,6 +42,11 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 5. O painel "Central de operações" (artifact `fc37906e-e021-433e-9552-e984c3c57b61`) lê a Metricool ao vivo; atualize nele só o que for estático (tendências, próximos vídeos, metas).
 6. Mande aos donos um resumo curto: o que funcionou, o que muda, o que eles precisam fazer.
 
+## ManyChat (plano grátis, sem API)
+- No TikTok o ManyChat só dispara por mensagem direta. Palavra-chave: **PLANNER** (também LINK, QUERO, PREÇO, QUANTO).
+- Chamada dos vídeos novos: "Manda PLANNER no direct que eu te envio o link" (na fala final e na legenda). Não peça "comenta EU" esperando resposta automática.
+- A API do ManyChat exige o plano Pro: não tente usá-la.
+
 ## Regras
 - Nada de depoimento inventado, resultado prometido ou número sem fonte. Exemplos aparecem marcados como exemplo.
 - Tráfego pago só quando um vídeo orgânico passar de 10 mil views e as vendas já pagarem o teste; custo máximo de R$ 11 por venda (sobra por venda: R$ 11,07).
