@@ -222,7 +222,7 @@ const Comment: React.FC<{ p: any }> = ({ p }) => {
   );
 };
 
-const CTA: React.FC = () => {
+const CTA: React.FC<{ p?: any }> = ({ p = {} }) => {
   const f = useCurrentFrame(); const e = useEnter(0, 9); const e2 = useEnter(8, 10);
   return (
     <Stage>
@@ -233,10 +233,12 @@ const CTA: React.FC = () => {
         fontFamily, fontWeight: 900, color: C.ink, boxShadow: "0 14px 30px rgba(0,0,0,.2)" }}>
         <span style={{ fontSize: 30 }}>SÓ</span><span style={{ fontSize: 60, whiteSpace: "nowrap" }}>R$ 14,90</span>
       </div>
-      <div style={{ fontFamily, fontWeight: 900, fontSize: 84, color: C.white, background: C.green, borderRadius: 70,
-        padding: "22px 60px", marginTop: 40, scale: String(e2) }}>
-        LINK NA BIO <span style={{ fontFamily: EMOJI, display: "inline-block", translate: `0px ${Math.abs(Math.sin(f / 5)) * -14}px` }}>👆</span>
+      <div style={{ fontFamily, fontWeight: 900, fontSize: p.label ? 70 : 84, color: C.white, background: C.green, borderRadius: 70,
+        padding: p.label ? "20px 48px" : "22px 60px", marginTop: 40, scale: String(e2) }}>
+        {p.label ?? "LINK NA BIO"} <span style={{ fontFamily: EMOJI, display: "inline-block", translate: `0px ${Math.abs(Math.sin(f / 5)) * -14}px` }}>{p.icon ?? "👆"}</span>
       </div>
+      {p.sub && <div style={{ fontFamily, fontWeight: 800, fontSize: 54, color: C.ink, background: C.white, borderRadius: 40,
+        padding: "14px 40px", marginTop: 26, scale: String(e2) }}>{p.sub}</div>}
     </Stage>
   );
 };
@@ -353,7 +355,7 @@ const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
     case "bars": return <Bars />;
     case "phone": return <Phone p={s.params} />;
     case "comment": return <Comment p={s.params} />;
-    case "cta": return <CTA />;
+    case "cta": return <CTA p={s.params} />;
     case "stack": return <Stack p={s.params} />;
     case "months": return <Months p={s.params} />;
     case "check": return <Check p={s.params} />;
