@@ -1,6 +1,6 @@
 import { Composition } from "remotion";
 import { PlannerVideo } from "./Video";
-import { salario, parcelas, rotativo, desafio, orcamento, decimo } from "./data";
+import { salario, parcelas, rotativo, desafio, orcamento, decimo, natal } from "./data";
 
 const FPS = 30;
 const vids = [
@@ -10,6 +10,7 @@ const vids = [
   { id: "Desafio", data: desafio, voice: "desafio/voice.wav" },
   { id: "Orcamento", data: orcamento, voice: "orcamento/voice.wav" },
   { id: "Decimo", data: decimo, voice: "decimo/voice.wav" },
+  { id: "Natal", data: natal, voice: "natal/voice.wav" },
 ];
 
 export const RemotionRoot: React.FC = () => (
