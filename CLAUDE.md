@@ -65,8 +65,12 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 
 ## Estado atual (22/12/2026)
 - **Vídeos animados de 28/12 a 03/01 (21 vídeos, TikTok 10h, 13h e 19h): NÃO produza nem agende na rotina diária.** Quem cuida é a thread "Melhorar os vídeos com animações". Os 21 estão prontos em `videos/Semana*.mp4`; legendas, datas e horas em `producao/rv/agenda_semana.json`.
-  - Agendados em 22/12: de seg 28/12 10h até sex 01/01 13h (14 vídeos). Isso encheu o limite de 20 posts do plano grátis: **a rotina não deve usar as vagas que abrirem em 23 e 24/12**, elas são dos próximos.
-  - Faltam agendar: `limite` (01/01 19h), `desafio6`, `reserva1`, `reserva2` (02/01) e `desafio7` (03/01 10h), conforme as vagas abrirem.
+  - **Limite de 20 posts da Metricool (situação em 22/12, 16h30): 12 agendados, 8 vagas livres.** Só conta post agendado; rascunho (`draft: true`) não conta.
+  - **As 8 vagas são da rotina diária**, e também as que abrirem até 27/12 de manhã. Use só para datas até 29/12, da mais próxima para a mais distante: TikTok 13h e 19h de 23 e 24/12, os dias 25 e 26/12 inteiros (vazios), TikTok 13h e 19h de 27/12, e o Reel das 12h de 25, 26, 28 e 29/12. O TikTok de 28 e 29/12 já está completo.
+  - Agendados (animados): 28/12 e 29/12, 10h, 13h e 19h (6 vídeos).
+  - Prontos na Metricool como **rascunho**, na data certa (9): 30/12 `desafio3`, `quinze`, `assinaturas`; 31/12 `desafio4`, `meta1`, `meta2`; 01/01 `desafio5` (10h), `janeiro3` (13h); 02/01 `desafio6` (10h). **Não apague nem recrie.** Para agendar: `updateScheduledPost` com `draft: false` e o resto igual.
+  - Ainda fora da Metricool (4): `limite` (01/01 19h), `reserva1` (02/01 13h), `reserva2` (02/01 19h), `desafio7` (03/01 10h).
+  - A thread dos vídeos animados reativa os rascunhos em 27/12 às 12h30 e termina em 28/12 às 10h30. **Segurança:** se na rotina de 28/12 ou 29/12 algum desses ainda estiver como rascunho, a rotina passa para `draft: false`, começando pela data mais próxima.
   - `minimo1` e `minimo2` (03/01 13h e 19h) só depois do decreto do salário mínimo de R$ 1.743 no Diário Oficial. Se o valor mudar, refaça os dois.
 - Como fazer um vídeo animado novo (`producao/rv`): 1) texto em `src/animado/semana.py`; 2) desenho das cenas em `src/animado/storyboards.py`; 3) `python folha.py <chave> --mock` para ver as cenas antes da voz; 4) `python voz_semana.py <chave>` (cerca de 1 min por frase); 5) `python animar.py <chave>`; 6) `./render_animado.sh pasta:<chave> saida.mp4`; 7) ouça de novo com Whisper e confira os quadros.
 - Contas: TikTok pessoal (a conta comercial exige CNPJ; sem link na bio até 1.000 seguidores) e Instagram profissional @plannerfinanceiro27 (bio com link da Kiwify e resposta automática da Meta para PLANNER/LINK).
