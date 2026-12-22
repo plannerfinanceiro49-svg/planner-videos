@@ -59,7 +59,7 @@ BOARDS = {
  C(VERDE, [P(-1, "aponta", x=540, k=1.05), P(2.6, "festa")], I("cartaz", 0, 540, 500, t="Salva o vídeo", s=84, c="amarelo", ate=2), I("cartaz", 1, 540, 740, t="para a hora da ligação", s=56, ate=2), I("seguir", 2, 540, 620), I("confete", 2.6, 540, 760, "fixo"))],
 "desafio3": [
  C(("fogos",), [P(-1, "treme", "susto", x=280), P(1, "neutro", "cansado")], I("eti", -1, 630, 600, "cai", nome="Dezembro", v="R$ 1.010", k=1.3, r=-4), I("cadeado", 2, 770, 1230, "cai", t="TRAVA", k=1.1)),
- C(("sala", "#FBE0CF", "#F8D3BC"), [P(-1, "aponta", x=540, y=1420, k=.72), P(3, "treme", "susto")], I("colunas", -1, 540, 960, "fixo", v=[245, 250, 255, 260], t=["245", "250", "255", "260"], r=["S49", "S50", "S51", "S52"], em=[2, 2.6, 3, 3.6], h=430, s=70, c=["vermelho", "laranja"])),
+ C(("sala", "#FBE0CF", "#F8D3BC"), [P(-1, "aponta", x=540, y=1420, k=.72), P(3, "treme", "susto")], I("colunas", -1, 540, 960, "fixo", v=[245, 250, 255, 260], t=["245", "250", "255", "260"], r=["S49", "S50", "S51", "S52"], em=[2, 2.6, 3, 3.6], h=430, s=70, c=["vermelho", "laranja"]), I("cartaz", .4, 540, 390, t="Últimas 4 semanas", s=62, c="amarelo")),
  C(("noite",), [P(-1, "neutro", "cansado", x=290)], I("texto", 0, 540, 560, t="R$ 1.010", s=170), I("calendario", 1, 740, 860, m="DEZ", d="25", sub="Natal", k=1.15)),
  C(LARA, [P(-1, "aponta", x=540), P(2, "festa")], I("texto", 0, 540, 520, t="A SAÍDA", s=140), I("cartaz", 1, 540, 760, t="Ordem", s=90, w=420), I("xis", 2, 540, 760, "carimbo", k=.8)),
  C(("sala",), [P(-1, "aponta", x=540, k=.85)], I("grade", -1, 540, 700, "sobe", r=0, t="Desafio 52 semanas")),
