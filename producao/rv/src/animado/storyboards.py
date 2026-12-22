@@ -19,7 +19,7 @@ BOARDS = {
  C(("sala", "#DDF3E8", "#CDEBDD"), [P(-1, "aponta", x=540, y=1420, k=.72), P(4, "festa")], I("colunas", -1, 540, 960, "fixo", v=[5, 10, 15, 20], t=["R$ 5", "R$ 10", "R$ 15", "R$ 20"], r=["Sem 1", "Sem 2", "Sem 3", "Sem 4"], em=[1, 2, 3, 4], h=430)),
  C(ROXO, [P(-1, "segura", x=540), P(1, "festa")], I("cartaz", -1, 540, 560, t="5 + 10 + 15 + 20", s=78, ), I("eti", 1, 540, 800, "carimbo", v="R$ 50", c="verde", k=1.2), I("moeda", 1.3, 190, 900), I("moeda", 1.45, 890, 900)),
  C(("campo",), [P(-1, "aponta", x=205, k=.75), P(4, "festa", "susto")], I("colunas", -1, 690, 1240, "fixo", v=[5, 60, 120, 190, 260], t=["5", "", "", "", "260"], r=["1", "", "", "", "52"], em=[0, 0.4, 1, 1.5, 3], h=500, w=108, c=["verdeClaro"], s=64), I("texto", 2, 300, 700, t="+ R$ 5", s=120, ate=4), I("eti", 4, 540, 560, "carimbo", v="R$ 6.890", c="verde", k=1.25)),
- C(("noite",), [P(-1, "neutro", x=300), P(2, "aponta"), P(3, "lado", "susto")], I("cartaz", 0, 690, 560, t="Fácil agora", s=64), I("calendario", 2, 740, 860, m="HÁBITO", d="✓", k=1.05), I("cartaz", 3, 540, 600, t="Pesado depois", s=66, c="laranja", ate=9)),
+ C(("noite",), [P(-1, "neutro", x=300), P(2, "aponta"), P(3, "lado", "susto")], I("cartaz", 0, 690, 560, t="Fácil agora", s=64), I("calendario", 2, 740, 860, m="HÁBITO", d="✓", k=1.05)),
  C(AZUL, [P(-1, "aponta", x=300), P(1, "festa")], I("calendario", 1, 700, 780, "cai", m="JANEIRO", d="1º", sub="sexta", sd=130, k=1.5), I("cartaz", 0, 360, 520, t="Semana 1", s=70, c="amarelo")),
  seguir("Toda semana", "eu lembro você", 0, 2)],
 "ipva2": [
@@ -32,7 +32,7 @@ BOARDS = {
  C(("rua", "#FFD9A0"), [P(-1, "neutro", x=300), P(1, "pensa", "pensando"), P(2, "aponta")], I("cartaz", 0, 640, 520, "dir", t="Outro estado", s=66, c="verde", ct="branco"), I("cartaz", 1, 640, 710, "dir", t="Outra regra", s=66), I("carro", -1, 760, 1370, "fixo", k=.7), I("check", 2, 860, 880, k=.7)),
  C(VERDE, [P(-1, "cima", x=540, k=1.05), P(.6, "festa")], I("seguir", 0, 540, 545), I("confete", .6, 540, 760, "fixo"), I("cartao", 2, 540, 830, "cai", r=-6, k=1.05), I("cartaz", 1, 540, 700, t="Amanhã", s=60, c="amarelo", ate=2))],
 "desafio2": [
- C(("sala",), [P(-1, "segura", x=540, k=.9), P(3, "festa")], I("eti", -1, 250, 560, "cai", v="R$ 50", c="verde", k=.72), I("eti", 1, 540, 700, "cai", v="R$ 130", c="laranja", k=.8), I("eti", 2, 830, 840, "cai", v="R$ 210", k=.8), I("calendario", 3, 560, 850, m="SALÁRIO", d="1x", sub="por mês", sd=110, k=.85, ate=9)),
+ C(("sala",), [P(-1, "segura", x=540, k=.9), P(3, "festa")], I("eti", -1, 250, 560, "cai", v="R$ 50", c="verde", k=.72), I("eti", 1, 540, 700, "cai", v="R$ 130", c="laranja", k=.8), I("eti", 2, 830, 840, "cai", v="R$ 210", k=.8)),
  C(("noite",), [P(-1, "neutro", "cansado", x=290), P(3, "pensa", "cansado")], I("celular", -1, 740, 780, "sobe", t="Guardar", l=[["Semana 1", "?"], ["Semana 2", "?"], ["Semana 3", "?"], ["Semana 4", "?"]], em=[0, .3, .6, .9], k=1.05), I("cartaz", 3, 330, 760, t="1x por mês", s=54, c="amarelo")),
  C(("campo",), [P(-1, "aponta", x=540, k=.9), P(1, "festa")], *[I("cartaz", 0 + i * .15, 180 + i * 240, 560, t=f"S{i+1}", s=70, w=190, ate=1) for i in range(4)], I("cartaz", 1, 540, 640, "carimbo", t="1 bloco = 4 semanas", s=62, c="amarelo")),
  C(("sala", "#DDF3E8", "#CDEBDD"), [P(-1, "aponta", x=540, y=1420, k=.72), P(5, "festa")], I("colunas", -1, 540, 960, "fixo", v=[50, 130, 210], t=["R$ 50", "R$ 130", "R$ 210"], r=["1 a 4", "5 a 8", "9 a 12"], em=[1, 3, 5], h=440, s=66, sr=50)),

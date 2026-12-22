@@ -11,7 +11,7 @@ for chave in sys.argv[1:]:
     for i, tr in enumerate(cenas(chave)):
         arq = os.path.join(f, f"{i}.wav"); txt = fala(tr); ref = os.path.join(f, f"{i}.txt")
         if not (os.path.exists(ref) and open(ref).read() == txt):
-            w, nota, sr = synth(txt, 0.65, 0.5, ref=REF, log=lambda *a: None); assert sr == SR
+            w, nota, sr = synth(txt, 0.65, 0.5, ref=REF, log=print); assert sr == SR
             ta.save(arq, w, SR); open(ref, "w").write(txt); print(f"{chave} {i} nota={nota:.2f} {w.shape[1]/SR:.1f}s", flush=True)
         w, _ = ta.load(arq); dur = w.shape[1] / SR
         cs.append({"startMs": round(t * 1000), "endMs": round((t + dur) * 1000)}); partes += [w, torch.zeros(1, int(SR * GAP))]; t += dur + GAP

@@ -42,6 +42,11 @@ def models():
         _asr = WhisperModel("small", device="cpu", compute_type="int8")
     return _tts, _asr
 
+def por_extenso():
+    """Símbolos que o Whisper fica proibido de escrever: sem algarismo, % e $ ele escreve os números por extenso, como no texto falado."""
+    tk = _asr.hf_tokenizer
+    return [-1] + [i for t, i in tk.get_vocab().items() if i < tk.token_to_id("<|endoftext|>") and re.search(r"[\d%$]|Rp$", t)]
+
 def norm(s):
     s = re.sub(r"R\$\s*([\d.,]+)", r"\1 reais", s)
     s = s.replace("%", " por cento")
@@ -71,15 +76,19 @@ def trim_end(wav, sr, last_end, next_start):
     return clip
 
 def nota_texto(alvo, ouvido):
-    """Semelhança entre as palavras; perde 0,3 quando as últimas palavras não aparecem no fim (final engolido)."""
-    a, b = ("".join(x[-3:]) for x in (alvo, ouvido)); fim = difflib.SequenceMatcher(None, a, b).ratio()
+    """Semelhança entre as palavras; perde 0,3 quando a última palavra não aparece no fim (final engolido)."""
+    fim = max([difflib.SequenceMatcher(None, alvo[-1], w).ratio() for w in ouvido[-3:]] + [0])
     return difflib.SequenceMatcher(None, alvo, ouvido).ratio() - (0.3 if fim < 0.6 else 0)
 
 def nota_do_audio(wav, sr, alvo):
     """Transcreve o áudio já cortado e compara com o texto que ele deveria dizer."""
     tmp = os.path.join(tempfile.gettempdir(), "_cb_corte.wav"); ta.save(tmp, wav, sr)
-    ouvido = norm(re.sub(r"(?<=\d)[ ,](?=\d{3}\b)", ".", " ".join(x.text for x in _asr.transcribe(tmp, language="pt")[0])))
-    return nota_texto(alvo, ouvido)
+    melhor = 0
+    for sup in ([-1], por_extenso()):  # a segunda escuta (números por extenso) só roda se a primeira reprovar
+        ouvido = norm(re.sub(r"(?<=\d)[ ,](?=\d{3}\b)", ".", " ".join(x.text for x in _asr.transcribe(tmp, language="pt", suppress_tokens=sup)[0])))
+        melhor = max(melhor, nota_texto(alvo, ouvido))
+        if melhor >= 0.9: break
+    return melhor
 
 def synth(text, exaggeration=0.5, cfg=0.5, temperature=0.6, tries=4, log=print, ref=None):
     tts, asr = models()
@@ -92,25 +101,31 @@ def synth(text, exaggeration=0.5, cfg=0.5, temperature=0.6, tries=4, log=print, 
         tts.max_tokens = int(25 * (len(falado) / 11.0) * 1.8) + 40
         wav = tts.generate(falado, language_id="pt", audio_prompt_path=ref, exaggeration=exaggeration, cfg_weight=cfg, temperature=temperature)
         tmp = os.path.join(tempfile.gettempdir(), "_cb_tmp.wav"); ta.save(tmp, wav, tts.sr)
-        segs, _ = asr.transcribe(tmp, language="pt", word_timestamps=True)
-        words = []  # junta "R" "$" "6" ".890" num só token para a normalização entender
-        for w in (w for s in segs for w in (s.words or [])):
-            t = w.word.strip()
-            if words and (re.match(r"^[.,]?\d", t) and re.search(r"(\$|\d)$", words[-1][0]) or t.startswith("$") or re.match(r"^[.,]\d", t)):
-                words[-1] = (words[-1][0] + ("" if re.match(r"^[.,$]", t) else " ") + t, words[-1][1], w.end)
-            else: words.append((t, w.start, w.end))
-        words = [type("W", (), {"word": a, "start": b, "end": c}) for a, b, c in words]
-        got = []; ends = []; starts = []
-        for w in words:
-            for t in norm(w.word): got.append(t); ends.append(w.end); starts.append(w.start)
-        # melhor prefixo do transcrito que bate com o alvo
-        best_r, cut_i = 0, len(got)
-        for i in range(max(1, min(len(got), len(target) - 3)), min(len(got), len(target) + 4) + 1):
-            r = difflib.SequenceMatcher(None, target, got[:i]).ratio()
-            if r > best_r: best_r, cut_i = r, i
+        escutas = []
+        for sup in ([-1], por_extenso()):  # a segunda escuta (números por extenso) só roda se a primeira reprovar
+            segs, _ = asr.transcribe(tmp, language="pt", word_timestamps=True, suppress_tokens=sup)
+            words = []  # junta "R" "$" "6" ".890" num só token para a normalização entender
+            for w in (w for s in segs for w in (s.words or [])):
+                t = w.word.strip()
+                if words and (re.match(r"^[.,]?\d", t) and re.search(r"(\$|\d)$", words[-1][0]) or t.startswith("$") or re.match(r"^[.,]\d", t)):
+                    words[-1] = (words[-1][0] + ("" if re.match(r"^[.,$]", t) else " ") + t, words[-1][1], w.end)
+                else: words.append((t, w.start, w.end))
+            words = [type("W", (), {"word": a, "start": b, "end": c}) for a, b, c in words]
+            got = []; ends = []; starts = []
+            for w in words:
+                for t in norm(w.word): got.append(t); ends.append(w.end); starts.append(w.start)
+            # melhor prefixo do transcrito que bate com o alvo
+            r1, c1 = 0, len(got)
+            for i in range(max(1, min(len(got), len(target) - 3)), min(len(got), len(target) + 4) + 1):
+                r = difflib.SequenceMatcher(None, target, got[:i]).ratio()
+                if r > r1: r1, c1 = r, i
+            while 0 < c1 < len(got) and starts[c1] == starts[c1 - 1]: c1 += 1  # "1.940 reais" é um só pedaço: não corta no meio
+            escutas.append((r1, c1, got, ends, starts))
+            if r1 >= 0.9: break
+        best_r, cut_i, got, ends, starts = max(escutas, key=lambda e: e[0])
         extra = len(got) - cut_i
         clip = trim_end(wav, tts.sr, ends[cut_i - 1] if got else None, starts[cut_i] if extra > 0 else None)
-        log(f"   tentativa {k+1}: similaridade {best_r:.2f}, palavras extras cortadas {extra}")
+        log(f"   tentativa {k+1}: similaridade {best_r:.2f}, palavras extras cortadas {extra}" + ("" if best_r >= 0.9 else "  ouvido: " + " ".join(got)))
         # o corte também é conferido: às vezes o Whisper marca o fim cedo demais e a última palavra some
         cortado = nota_do_audio(clip, tts.sr, target)
         if cortado < best_r - 0.03:

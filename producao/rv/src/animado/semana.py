@@ -104,7 +104,7 @@ Escreve a sua / nos comentários, / com valor e data.
 "meta2": """
 R$ 3.000 em um ano=Três mil reais em um ano / são R$ 58 por semana.=são cinquenta e oito reais por semana.
 Toda meta de dinheiro / cabe em 3 números.=cabe em três números.
-O primeiro é o total: / R$ 3.000.=três mil reais. / O segundo é o prazo: / 52 semanas.=cinquenta e duas semanas.
+O primeiro número é o total: / R$ 3.000.=três mil reais. / O segundo é o prazo: / 52 semanas.=são cinquenta e duas semanas.
 O terceiro é a divisão: / R$ 3.000 por 52=três mil por cinquenta e dois / dá uns R$ 58 por semana.=dá uns cinquenta e oito reais por semana.
 Agora você sabe / o que fazer / na segunda-feira.
 Ficou pesado? / Não desiste da meta, / aumenta o prazo / ou diminui o total.
