@@ -33,9 +33,14 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - O plano grátis da Metricool aceita no máximo 20 posts agendados ao mesmo tempo.
 
 ## Rotina diária (20h34, horário de São Paulo)
-1. Números: `getAnalyticsDataByMetrics` (TKEV07 seguidores, TKEV12 views, TKEV09 visitas ao perfil; por vídeo TKPO02, 05, 07, 08, 09, 10, 13, 23).
+1. Números das DUAS redes: `getAnalyticsDataByMetrics`.
+   - TikTok: TKEV07 seguidores, TKEV12 views, TKEV09 visitas ao perfil; por vídeo TKPO02, 05, 07, 08, 09, 10, 13, 23.
+   - Instagram (Reels): IGRE01 data, 03 texto, 23 views, 11 alcance, 10 curtidas, 07 comentários, 12 salvos, 21 compartilhamentos, 27 retenção, 30 % que pulou em 3 s.
+   - Compare as redes no resumo e diga qual vídeo foi campeão em cada uma.
 2. Tendências: Apify (gasto máximo de US$ 1 por semana do plano grátis de US$ 5) e Google Trends Brasil.
-3. Mantenha 1 vídeo por dia agendado para os próximos 3 dias. Mistura de cada 5: 2 de dor, 2 de meta, 1 de prova (a planilha na tela). Gancho com número nos 2 primeiros segundos, 25 a 45 s.
+3. Meta de crescimento (desde 22/12): **3 vídeos por dia no TikTok** (10h, 13h e 19h) e 1 Reel por dia no Instagram (12h, o melhor vídeo do dia anterior). Mantenha os próximos 3 dias cobertos, respeitando o limite de 20 posts da Metricool.
+   Estratégia: o TikTok é onde está o público, mas a conta pessoal só libera link na bio com **1.000 seguidores**. Por isso a métrica nº 1 do TikTok é seguidor: use séries ("parte 1/2", Desafio 52 semana a semana), ganchos com número e a chamada "Segue pra não perder a parte 2". Ao bater 1.000, os donos põem na bio o link da Kiwify com `?src=tiktok` e a chamada vira "link na bio".
+   Antes era: 1 vídeo por dia. Mistura de cada 5: 2 de dor, 2 de meta, 1 de prova (a planilha na tela). Gancho com número nos 2 primeiros segundos, 25 a 45 s.
    Comentários: leia os das últimas 48 h com a Apify (`apidojo/tiktok-comments-scraper`, até 300 por dia) e liste o que precisa de resposta humana. A resposta automática do link fica no Instagram (veja abaixo).
    Tendências (Apify + Google Trends) só aos domingos. Gasto da Apify: pare de coletar comentários acima de US$ 4 no mês.
 4. Produza, confira, faça commit em `videos/`, dê push na `main` e agende.
