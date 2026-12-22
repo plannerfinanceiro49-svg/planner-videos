@@ -55,12 +55,16 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - Mensagens e comentários do TikTok: liste na rotina diária com resposta pronta para os donos copiarem.
 - Nunca use ferramentas que entram na conta por login ou robô (ex. ReplyTok): risco de banimento.
 
+## Siglas na narração
+- IPVA, IPTU, CET e INSS são soletradas pela tabela `SIGLAS` de `producao/cb_tts.py`, que também confere o som. Sigla nova: acrescente lá. Deixe uma pausa (vírgula ou ponto) depois da sigla.
+
 ## Regras
 - Nada de depoimento inventado, resultado prometido ou número sem fonte. Exemplos aparecem marcados como exemplo.
 - Tráfego pago só quando um vídeo orgânico passar de 10 mil views e as vendas já pagarem o teste; custo máximo de R$ 11 por venda (sobra por venda: R$ 11,07).
 - Não publique dados pessoais dos donos em vídeos, legendas, commits ou páginas.
 
 ## Estado atual (22/12/2026)
+- **Vídeos animados de 28/12 a 03/01 (21 vídeos, TikTok 10h, 13h e 19h): NÃO produza nem agende na rotina diária.** O dono aprovou o estilo e o agendamento em 22/12, e quem produz e agenda esses 21 é a thread "Melhorar os vídeos com animações". Esta linha será atualizada quando terminar. A rotina continua cuidando de números, comentários e das datas até 27/12.
 - Contas: TikTok pessoal (a conta comercial exige CNPJ; sem link na bio até 1.000 seguidores) e Instagram profissional @plannerfinanceiro27 (bio com link da Kiwify e resposta automática da Meta para PLANNER/LINK).
 - Vídeos prontos em `videos/`: Salario, Parcelas, Rotativo, Desafio, Orcamento, Decimo, Natal. Os 4 últimos já terminam com "Manda PLANNER no direct do Instagram".
 - Agendados na Metricool: 22/12 Orcamento, 23/12 Decimo, 24/12 Natal, 27/12 Desafio (TikTok 10h e Instagram 12h). Faltam 25 e 26/12, e os horários extras (13h e 19h) do TikTok.
