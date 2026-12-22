@@ -44,7 +44,7 @@ BOARDS = {
  C(VERM, [P(-1, "treme", "susto", x=250, k=.85)], I("monstro", 0, 730, 1375, "sobe", t="ROTATIVO", s=54, k=1.2), I("eti", 1, 540, 600, "carimbo", nome="ao ano (média)", v="446%", k=1.2), I("cartaz", 2, 300, 820, t="Outubro 2026", s=46)),
  C(AZUL, [P(-1, "aponta", x=540), P(2, "festa")], I("calendario", 1, 540, 800, m="JANEIRO", d="2024", sd=96, k=1.05), I("teto", 2, 540, 490, "cai", t="TETO")),
  C(("banco",), [P(-1, "neutro", x=240, k=.85), P(2, "aponta")], I("colunas", -1, 640, 1280, "fixo", v=[100, 100], t=["", ""], r=["Dívida", "Juros"], em=[0, .5], h=480, w=230, c=["azul", "vermelho"], sr=50), I("teto", 2, 540, 700, "cai", t="100% DA DÍVIDA")),
- C(("sala",), [P(-1, "neutro", "susto", x=240, k=.85), P(3, "aponta", "pensando")], I("colunas", -1, 660, 1270, "fixo", v=[1000, 1000], t=["R$ 1.000", "+ R$ 1.000"], r=["Dívida", "Máximo"], em=[1, 5], h=480, w=270, c=["azul", "vermelho"], s=58, sr=50), I("banco", 2, 780, 1180, k=.6, ate=5)),
+ C(("sala",), [P(-1, "neutro", "susto", x=240, k=.85), P(3, "aponta", "pensando")], I("colunas", -1, 660, 1270, "fixo", v=[1000, 1000], t=["R$ 1.000", "+ R$ 1.000"], r=["Dívida", "Máximo"], em=[1, 4], h=480, w=270, c=["azul", "vermelho"], s=58, sr=50), I("banco", 2, 780, 1180, k=.6, ate=4)),
  C(VERM, [P(-1, "treme", "cansado", x=260, k=.9)], I("monstro", -1, 720, 1375, "fixo", t="R$ 1.000", s=54, k=.75, ate=1), I("monstro", 1, 700, 1375, "sobe", t="R$ 2.000", s=62, k=1.45), I("texto", 1, 300, 680, t="2x", s=220, c="vermelho")),
  C(("banco",), [P(-1, "aponta", x=290), P(1, "festa")], I("relogio", 0, 740, 620, h=7, t="19h", k=.9, ate=1), I("cartaz", 1, 640, 560, t="3 perguntas", s=84, c="amarelo"), I("banco", 2, 740, 1080, k=.8)),
  seguir("PARTE 2", "hoje, às 19h", 0, 2)],

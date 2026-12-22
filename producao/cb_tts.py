@@ -70,6 +70,17 @@ def trim_end(wav, sr, last_end, next_start):
     clip[:, end - f:] *= torch.linspace(1, 0, f)
     return clip
 
+def nota_texto(alvo, ouvido):
+    """Semelhança entre as palavras; perde 0,3 quando as últimas palavras não aparecem no fim (final engolido)."""
+    a, b = ("".join(x[-3:]) for x in (alvo, ouvido)); fim = difflib.SequenceMatcher(None, a, b).ratio()
+    return difflib.SequenceMatcher(None, alvo, ouvido).ratio() - (0.3 if fim < 0.6 else 0)
+
+def nota_do_audio(wav, sr, alvo):
+    """Transcreve o áudio já cortado e compara com o texto que ele deveria dizer."""
+    tmp = os.path.join(tempfile.gettempdir(), "_cb_corte.wav"); ta.save(tmp, wav, sr)
+    ouvido = norm(re.sub(r"(?<=\d)[ ,](?=\d{3}\b)", ".", " ".join(x.text for x in _asr.transcribe(tmp, language="pt")[0])))
+    return nota_texto(alvo, ouvido)
+
 def synth(text, exaggeration=0.5, cfg=0.5, temperature=0.6, tries=4, log=print, ref=None):
     tts, asr = models()
     target = norm(text)
@@ -100,7 +111,13 @@ def synth(text, exaggeration=0.5, cfg=0.5, temperature=0.6, tries=4, log=print, 
         extra = len(got) - cut_i
         clip = trim_end(wav, tts.sr, ends[cut_i - 1] if got else None, starts[cut_i] if extra > 0 else None)
         log(f"   tentativa {k+1}: similaridade {best_r:.2f}, palavras extras cortadas {extra}")
-        erradas = siglas_erradas(text, clip, tts.sr); nota = best_r - erradas
+        # o corte também é conferido: às vezes o Whisper marca o fim cedo demais e a última palavra some
+        cortado = nota_do_audio(clip, tts.sr, target)
+        if cortado < best_r - 0.03:
+            inteiro = trim_end(wav, tts.sr, None, starts[cut_i] if extra > 0 else None); n2 = nota_do_audio(inteiro, tts.sr, target)
+            log(f"   corte comeu o final ({cortado:.2f}); sem o corte: {n2:.2f}")
+            if n2 > cortado: clip, cortado = inteiro, n2
+        erradas = siglas_erradas(text, clip, tts.sr); nota = min(best_r, cortado) - erradas
         if best is None or nota > best[0]: best = (nota, clip)
         if nota >= 0.9: break
     return best[1], best[0], tts.sr
