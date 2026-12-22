@@ -49,7 +49,7 @@ def por_extenso():
 
 def norm(s):
     s = re.sub(r"R\$\s*([\d.,]+)", r"\1 reais", s)
-    s = s.replace("%", " por cento")
+    s = re.sub(r"(\d),00\b", r"\1", s.replace("%", " por cento"))
     s = re.sub(r"\d+(?:[.,]\d+)?", lambda m: num2words(int(re.sub(r"\D", "", m.group())), lang="pt_BR") if m.group().replace('.','').replace(',','').isdigit() else m.group(), s.lower())
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     return re.findall(r"[a-z]+", s)
@@ -85,7 +85,7 @@ def nota_do_audio(wav, sr, alvo):
     tmp = os.path.join(tempfile.gettempdir(), "_cb_corte.wav"); ta.save(tmp, wav, sr)
     melhor = 0
     for sup in ([-1], por_extenso()):  # a segunda escuta (números por extenso) só roda se a primeira reprovar
-        ouvido = norm(re.sub(r"(?<=\d)[ ,](?=\d{3}\b)", ".", " ".join(x.text for x in _asr.transcribe(tmp, language="pt", suppress_tokens=sup)[0])))
+        ouvido = norm(re.sub(r"(?<=\d)[ ,](?=\d{3}\b)", ".", " ".join(x.text for x in _asr.transcribe(tmp, language="pt", suppress_tokens=sup, **({} if len(sup) == 1 else {"temperature": 0, "max_new_tokens": 150, "condition_on_previous_text": False}))[0])))
         melhor = max(melhor, nota_texto(alvo, ouvido))
         if melhor >= 0.9: break
     return melhor
@@ -103,7 +103,7 @@ def synth(text, exaggeration=0.5, cfg=0.5, temperature=0.6, tries=4, log=print, 
         tmp = os.path.join(tempfile.gettempdir(), "_cb_tmp.wav"); ta.save(tmp, wav, tts.sr)
         escutas = []
         for sup in ([-1], por_extenso()):  # a segunda escuta (números por extenso) só roda se a primeira reprovar
-            segs, _ = asr.transcribe(tmp, language="pt", word_timestamps=True, suppress_tokens=sup)
+            segs, _ = asr.transcribe(tmp, language="pt", word_timestamps=True, suppress_tokens=sup, **({} if len(sup) == 1 else {"temperature": 0, "max_new_tokens": 150, "condition_on_previous_text": False}))
             words = []  # junta "R" "$" "6" ".890" num só token para a normalização entender
             for w in (w for s in segs for w in (s.words or [])):
                 t = w.word.strip()

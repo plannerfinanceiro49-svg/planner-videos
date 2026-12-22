@@ -107,7 +107,7 @@ BOARDS = {
 "meta2": [
  C(("fogos",), [P(-1, "aponta", x=290), P(1, "festa", "susto")], I("eti", -1, 640, 560, "cai", nome="em 1 ano", v="R$ 3.000", c="azul", k=1.2, r=-4), I("eti", 1, 640, 870, "carimbo", nome="por semana", v="R$ 58", c="verde", k=1.2)),
  C(("sala", "#E3DBF3", "#D6CBEC"), [P(-1, "aponta", x=540), P(1, "festa")], *[I("cartaz", 1 + i * .25, 250 + i * 290, 660, "cai", t=str(i + 1), s=150, w=220, c=["amarelo", "laranja", "verdeClaro"][i]) for i in range(3)]),
- C(AZUL, [P(-1, "aponta", x=270, k=.9), P(3, "festa")], I("eti", 1, 660, 560, nome="1. Total", v="R$ 3.000", k=1.05), I("calendario", 3, 660, 880, m="PRAZO", d="52", sub="semanas", sd=120, k=1.1)),
+ C(AZUL, [P(-1, "aponta", x=270, k=.9), P(3, "festa")], I("eti", .4, 660, 560, nome="1. Total", v="R$ 3.000", k=1.05), I("calendario", 3, 660, 880, m="PRAZO", d="52", sub="semanas", sd=120, k=1.1)),
  C(("campo",), [P(-1, "pensa", "pensando", x=280), P(2, "festa")], I("cartaz", 1, 600, 560, t="3.000 ÷ 52", s=100), I("eti", 2, 640, 830, "carimbo", nome="3. Por semana", v="R$ 58", c="verde", k=1.15)),
  C(("sala",), [P(-1, "festa", x=290), P(1, "lado")], I("calendario", 2, 740, 640, "cai", m="SEGUNDA", d="✓", k=1.15), I("pote", 1, 740, 1370, "sobe", n=.35, t="+ R$ 58", k=1)),
  C(LARA, [P(-1, "neutro", "cansado", x=290), P(1, "neutro", "bravo"), P(2, "festa")], I("mochila", -1, 740, 1370, "cai", k=1.1, ate=1), I("cartaz", 2, 660, 620, "dir", t="+ prazo", s=90, c="amarelo"), I("cartaz", 3, 660, 840, "dir", t="- total", s=90, c="verdeClaro")),
