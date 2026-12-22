@@ -166,7 +166,7 @@ Me segue / para ver / a parte 2.=a parte dois.
 O segundo degrau da reserva / é um mês do básico: / moradia, comida, / luz, água e transporte.
 No exemplo, / R$ 2.000.=dois mil reais. / Você já tem R$ 500,=Você já tem quinhentos reais, / faltam R$ 1.500.=faltam mil e quinhentos.
 Com os mesmos R$ 50=Com os mesmos cinquenta reais / por semana, / são 30 semanas.=são trinta semanas.
-Entrou um dinheiro extra? / Coloca uma parte / e encurta o caminho.
+Entrou um dinheiro extra? / Coloca uma parte lá, / e o caminho fica mais curto.
 Se perder a renda, / você ganha um mês / para respirar.
 Depois vem / o terceiro degrau: / três meses.
 Em qual você está? / Comenta zero, / um ou dois / e me segue.
