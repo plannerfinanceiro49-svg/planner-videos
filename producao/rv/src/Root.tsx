@@ -1,6 +1,6 @@
-import { Composition } from "remotion";
+import { Composition, staticFile } from "remotion";
 import { PlannerVideo } from "./Video";
-import { VideoAnimado, DadosAnimado } from "./animado/VideoAnimado";
+import { VideoAnimado, Folha, DadosAnimado } from "./animado/VideoAnimado";
 import janeiroAnimado from "../public/janeiro/animado.json";
 import { salario, parcelas, rotativo, desafio, orcamento, decimo, natal } from "./data";
 
@@ -27,5 +27,13 @@ export const RemotionRoot: React.FC = () => (
       <Composition key={v.id} id={v.id} component={VideoAnimado} fps={FPS} width={1080} height={1920}
         durationInFrames={Math.ceil((v.data.durationMs / 1000) * FPS)} defaultProps={{ data: v.data, pasta: v.pasta }} />
     ))}
+    <Composition id="Animado" component={VideoAnimado} fps={FPS} width={1080} height={1920} durationInFrames={30}
+      defaultProps={{ data: { durationMs: 1000, cenas: [] } as DadosAnimado, pasta: "janeiro" }}
+      calculateMetadata={async ({ props }) => {
+        const data: DadosAnimado = await (await fetch(staticFile(`${props.pasta}/animado.json`))).json();
+        return { props: { ...props, data }, durationInFrames: Math.ceil((data.durationMs / 1000) * FPS) };
+      }} />
+    <Composition id="Folha" component={Folha} fps={FPS} width={1080} height={1920} durationInFrames={9000}
+      defaultProps={{ videos: {} as Record<string, DadosAnimado>, pontos: [] as [string, number][] }} />
   </>
 );

@@ -1,24 +1,25 @@
 import React from "react";
-import { AbsoluteFill, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Freeze, Sequence, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
 import { COR, FONTE, K, ip } from "./base";
 import { CENAS } from "./cenas";
+import { CenaDados, Palco } from "./Palco";
 
 type Trecho = { t: string; s: number; e: number; w: [number, number][] };
-type Cena = { kind: string; startMs: number; endMs: number; soma?: number; trechos: Trecho[] };
-export type DadosAnimado = { durationMs: number; cenas: Cena[] };
+type Cena = { kind: string; startMs: number; endMs: number; soma?: number; trechos: Trecho[]; dados?: CenaDados };
+export type DadosAnimado = { durationMs: number; cenas: Cena[]; selo?: string };
 const FPS = 30, q = (ms: number) => Math.round((ms / 1000) * FPS);
 const TROCA = 8;
 const inicio = (cs: Cena[], i: number) => (i === 0 ? 0 : q(cs[i].startMs) - 5);
 
 const Quadro: React.FC<{ cena: Cena; ini: number; dur: number; primeira: boolean }> = ({ cena, ini, dur, primeira }) => {
-  const f = useCurrentFrame(); const C = CENAS[cena.kind];
+  const f = useCurrentFrame(); const C = CENAS[cena.kind]; const c = cena.trechos.map((t) => q(t.s) - ini);
   const r = primeira ? 1300 : ip(f, 0, TROCA, 0, 1250);
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
         <clipPath id={"troca" + ini}><circle cx={540} cy={900} r={r} /></clipPath>
-        <g clipPath={r < 1240 ? `url(#troca${ini})` : undefined}><C f={f} d={dur} c={cena.trechos.map((t) => q(t.s) - ini)} /></g>
+        <g clipPath={r < 1240 ? `url(#troca${ini})` : undefined}>{cena.dados ? <Palco f={f} d={dur} c={c} dados={cena.dados} /> : <C f={f} d={dur} c={c} />}</g>
         {r < 1240 && <circle cx={540} cy={900} r={r} fill="none" stroke={K} strokeWidth={26} />}
       </svg>
     </AbsoluteFill>
@@ -51,7 +52,7 @@ const Legenda: React.FC<{ cenas: Cena[] }> = ({ cenas }) => {
   const f = useCurrentFrame(), ms = (f / FPS) * 1000;
   const todos = cenas.flatMap((c) => c.trechos), i = todos.findIndex((t, k) => ms >= t.s - 40 && ms < Math.min(t.e + 350, (todos[k + 1]?.s ?? 1e9) - 40));
   if (i < 0) return null;
-  const t = todos[i], valor = t.t.includes("R$"), pals = t.t.split(" ");
+  const t = todos[i], valor = t.t.includes("R$"), pals = t.t.replace(/R\$ (?=\d|\?)/g, "R$\u00a0").split(" ");
   const pop = spring({ frame: f - q(t.s - 40), fps: FPS, config: { damping: 13, mass: 0.4 } });
   return (
     <div style={{ position: "absolute", top: 1440, left: 80, right: 80, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 24px", scale: String(interpolate(pop, [0, 1], [0.75, 1])) }}>
@@ -63,8 +64,14 @@ const Legenda: React.FC<{ cenas: Cena[] }> = ({ cenas }) => {
   );
 };
 
-export const VideoAnimado: React.FC<{ data: DadosAnimado; pasta: string }> = ({ data, pasta }) => {
-  const { durationInFrames } = useVideoConfig(), cs = data.cenas;
+const Selo: React.FC<{ t: string }> = ({ t }) => (
+  <div style={{ position: "absolute", top: 178, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+    <div style={{ background: K, borderRadius: 40, padding: "12px 34px", fontFamily: FONTE, fontWeight: 900, fontSize: 38, color: COR.amarelo }}>{t}</div>
+  </div>
+);
+
+export const VideoAnimado: React.FC<{ data: DadosAnimado; pasta: string; mudo?: boolean }> = ({ data, pasta, mudo }) => {
+  const durationInFrames = Math.ceil((data.durationMs / 1000) * FPS), cs = data.cenas;
   return (
     <AbsoluteFill style={{ background: K }}>
       {cs.map((c, i) => {
@@ -73,8 +80,15 @@ export const VideoAnimado: React.FC<{ data: DadosAnimado; pasta: string }> = ({ 
       })}
       <Contador cenas={cs} />
       <Legenda cenas={cs} />
-      <Audio src={staticFile(`${pasta}/voz_animada.wav`)} />
-      <Audio src={staticFile(`${pasta}/trilha.wav`)} />
+      {data.selo && <Selo t={data.selo} />}
+      {!mudo && <Audio src={staticFile(`${pasta}/voz_animada.wav`)} />}
+      {!mudo && <Audio src={staticFile(`${pasta}/trilha.wav`)} />}
     </AbsoluteFill>
   );
+};
+
+/** folha de conferência: cada quadro mostra um instante de um vídeo */
+export const Folha: React.FC<{ videos: Record<string, DadosAnimado>; pontos: [string, number][] }> = ({ videos, pontos }) => {
+  const [k, t] = pontos[useCurrentFrame()] ?? ["", 0];
+  return k ? <Freeze key={k + t} frame={t}><VideoAnimado data={videos[k]} pasta={k} mudo /></Freeze> : null;
 };

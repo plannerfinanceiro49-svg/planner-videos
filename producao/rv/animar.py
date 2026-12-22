@@ -5,6 +5,8 @@ import difflib, json, os, re, sys, unicodedata, wave
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "src", "animado"))
 from roteiros import ANIMADOS, PAUSAS
+from semana import SEMANA, cenas as falas
+from storyboards import BOARDS, SELOS
 from num2words import num2words
 SR = 44100
 
@@ -41,11 +43,15 @@ def pausar(chave, dados):
     with wave.open(os.path.join(d, "voz_animada.wav"), "wb") as w: w.setparams(par); w.writeframes(np.concatenate(partes + [x[de:]]).tobytes())
     dados["durationMs"] += soma
 
+def roteiro(chave):
+    if chave in ANIMADOS: return ANIMADOS[chave]
+    return [("palco", None, tr) for tr in falas(chave)]
+
 def alinhar(chave):
     d = os.path.join(HERE, "public", chave); voz = json.load(open(os.path.join(d, "data.json")))
     ouv = ouvir(os.path.join(d, "voice.wav")); print("ouvido:", " ".join(o[0] for o in ouv))
     cenas = []
-    for (kind, soma, trechos), sv in zip(ANIMADOS[chave], voz["scenes"]):
+    for (kind, soma, trechos), sv in zip(roteiro(chave), voz["scenes"]):
         ini, fim = sv["startMs"], sv["endMs"]
         alvo = [(i, w) for i, (_, fala) in enumerate(trechos) for w in norm(fala)]
         o = [x for x in ouv if ini - 150 <= (x[1] + x[2]) * 500 <= fim + 150]
@@ -67,7 +73,9 @@ def alinhar(chave):
         c = {"kind": kind, "startMs": ini, "endMs": fim, "trechos": out}
         if soma is not None: c["soma"] = soma
         cenas.append(c)
-    return {"durationMs": voz["durationMs"] + 900, "cenas": cenas}
+    if chave in BOARDS:
+        for c, b in zip(cenas, BOARDS[chave]): c["dados"] = b
+    return {"durationMs": voz["durationMs"] + 900, "cenas": cenas, **({"selo": SELOS[chave]} if chave in SELOS else {})}
 
 # ---------- sons ----------
 rng = np.random.default_rng(7)
@@ -86,12 +94,8 @@ def toc(): t = tt(.06); return np.sin(2*np.pi*1900*t)*np.exp(-t*90)
 def desce(): t = tt(.7); return np.sin(2*np.pi*(700*t-360*t*t)+4*np.sin(2*np.pi*6*t))*np.exp(-t*1.5)*.5
 def corda(f, s=.5): t = tt(s); return sum(np.sin(2*np.pi*f*m*t)*np.exp(-t*(7+3*m))/m**1.3 for m in (1,2,3,4))*np.minimum(1, t*400)
 
-def trilha(dados, dest):
-    n = int(dados["durationMs"]/1000*SR) + SR; m = np.zeros(n); fx = np.zeros(n)
-    def por(x, ms, v, b=None):
-        b = fx if b is None else b; i = max(0, int(ms/1000*SR)); x = x[:max(0, n-i)]; b[i:i+x.size] += x*v
+def sons_janeiro(dados, por):
     c = {x["kind"]: x for x in dados["cenas"]}; s = lambda k, i: c[k]["trechos"][i]["s"]; Q = 1000/30
-    for x in dados["cenas"][1:]: por(vento(), x["startMs"] - 5*Q, .5)
     por(vento(.25), 20, .5); por(baque(), 9*Q, 1.0); por(papel(), s("gancho",2), .8); por(mola_(), s("gancho",3)-4*Q, .5); por(desce(), s("gancho",4), .3)
     a = c["ipva"]["startMs"]; por(motor((s("ipva",4)-a)/1000), a, .28); por(pop(), s("ipva",2), .5); por(freio(), s("ipva",4)-6*Q, .6); por(baque(), s("ipva",4)+5*Q, 1.0)
     a = c["material"]["startMs"]; por(baque(), a+3*Q, .9); [por(toc(), a+(14+i*4)*Q, .25) for i in range(9)]; por(pop(600), s("material",1), .6)
@@ -101,6 +105,36 @@ def trilha(dados, dest):
     a = c["planilha"]["startMs"]; por(pop(), a+6*Q, .5); por(vento(), s("planilha",2)-3*Q, .4); [por(papel()[:5000], s("planilha",2)+(6+i*6)*Q, .7) for i in range(4)]; por(sino(), s("planilha",3)+13*Q, .3)
     a = c["escolha"]["startMs"]; [por(toc(), a+i*4*Q, .3) for i in range(1, 9)]; por(pop(480), s("escolha",2), .5); por(pop(560), s("escolha",4), .6); por(pop(700), s("escolha",5), .6)
     a = s("seguir",0); por(toc(), a+16*Q, .8); por(caixa(), a+18*Q, .35); por(pop(760), s("seguir",2), .6)
+
+MOEDAS = {"moeda", "pilha", "pote"}
+def sons_palco(dados, por):
+    """efeitos a partir do storyboard: queda e carimbo batem, moeda tilinta, o resto estala"""
+    Q = 1000/30
+    for x in dados["cenas"]:
+        t0 = x["startMs"] - 5*Q if x is not dados["cenas"][0] else 0; tr = x["trechos"]; usados = []
+        q = lambda n: t0 if n < 0 else tr[int(n)]["s"] - 4*Q + (n % 1)*1000
+        for it in x["dados"]["itens"]:
+            t = q(it["em"]); e = it["e"]; a = it["a"]
+            if "em" in it["p"] and isinstance(it["p"]["em"], list):
+                for i, n in enumerate(it["p"]["em"]):
+                    if n >= 0: por(pop(480 + 60*i), q(n), .4)
+            if any(abs(t - u) < 70 for u in usados): continue
+            usados.append(t)
+            if a in ("cai", "carimbo"): por(vento(.2), t - 40, .35); por(baque(), t + (8 if a == "cai" else 7)*Q, .75)
+            elif e == "seguir": por(pop(600), t, .5); por(toc(), t + 17*Q, .8); por(caixa(), t + 19*Q, .35)
+            elif e in MOEDAS: por(sino(1568 + 90*(len(usados) % 4)), t, .22)
+            elif e == "xis": por(mola_(), t, .4)
+            elif e == "check": por(sino(), t, .3)
+            elif a in ("esq", "dir", "sobe"): por(vento(), t, .45)
+            elif a == "pop": por(pop(440 + 70*(len(usados) % 5)), t, .45)
+
+def trilha(dados, dest):
+    n = int(dados["durationMs"]/1000*SR) + SR; m = np.zeros(n); fx = np.zeros(n)
+    def por(x, ms, v, b=None):
+        b = fx if b is None else b; i = max(0, int(ms/1000*SR)); x = x[:max(0, n-i)]; b[i:i+x.size] += x*v
+    Q = 1000/30
+    for x in dados["cenas"][1:]: por(vento(), x["startMs"] - 5*Q, .5)
+    (sons_palco if "dados" in dados["cenas"][0] else sons_janeiro)(dados, por)
     # trilha: acordes em pizzicato, 112 bpm, sai de leve na cena do total
     b = 60/112; nota = lambda k: 261.63*2**(k/12); acordes = [(0,4,7),(9,12,16),(5,9,12),(7,11,14)]; mel = [12,None,16,14,None,12,9,None]
     for i in range(int(n/SR/b*2)):
@@ -109,11 +143,13 @@ def trilha(dados, dest):
         if i % 2 == 1: [por(corda(nota(k), .3), t, .2, m) for k in ac]
         k = mel[(i + 3*(i//16)) % 8]
         if k is not None and (i//16) % 2: por(corda(nota(k), .4), t, .22, m)
-    vol = np.ones(n); i0, i1 = (int(x/1000*SR) for x in (s("total",3)+200, c["planilha"]["startMs"])); vol[i0:i1] = .1; vol = lp(vol, 4000)
+    vol = np.ones(n); c = {x["kind"]: x for x in dados["cenas"]}
+    if "total" in c: vol[int((c["total"]["trechos"][3]["s"]+200)/1000*SR):int(c["planilha"]["startMs"]/1000*SR)] = .1; vol = lp(vol, 4000)
     x = fx*.5 + m*vol*.115; f = min(n, int(.7*SR)); x[-f-SR:-SR] *= np.linspace(1, 0, f); x[-SR:] = 0
     x = np.tanh(x*.9); x = x[:int(dados["durationMs"]/1000*SR)]
     with wave.open(dest, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32000).astype("<i2").tobytes())
 
 if __name__ == "__main__":
-    k = sys.argv[1]; d = os.path.join(HERE, "public", k); dados = alinhar(k); pausar(k, dados)
-    json.dump(dados, open(os.path.join(d, "animado.json"), "w"), ensure_ascii=False); trilha(dados, os.path.join(d, "trilha.wav")); print("ok")
+    for k in sys.argv[1:]:
+        d = os.path.join(HERE, "public", k); dados = alinhar(k); pausar(k, dados)
+        json.dump(dados, open(os.path.join(d, "animado.json"), "w"), ensure_ascii=False); trilha(dados, os.path.join(d, "trilha.wav")); print("ok")
