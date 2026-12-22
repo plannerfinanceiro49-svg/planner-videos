@@ -179,7 +179,7 @@ Muita gente pode olhar / isso em junho / e achar que falhou.
 Não falhou: / os valores maiores / ficam na segunda metade.
 Olha para as / semanas riscadas, / não para o saldo.
 Quem ainda não fez / a semana 1=a semana um / tem até quinta. / São R$ 5.=São cinco reais.
-Me segue: / sexta, dia 8,=sexta, dia oito, / começa a semana 2,=começa a semana dois, / com R$ 10.=com dez reais.
+Me segue, / que na sexta, dia 8,=que na sexta, dia oito, / começa a semana 2,=começa a semana dois, / com R$ 10.=com dez reais.
 """,
 "minimo1": """
 R$ 122 a mais:=Cento e vinte e dois reais a mais: / o salário mínimo / foi para R$ 1.743.=foi para mil setecentos e quarenta e três reais.
