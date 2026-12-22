@@ -5,7 +5,30 @@ from num2words import num2words
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 from faster_whisper import WhisperModel
 
-_tts = None; _asr = None
+_tts = None; _asr = None; _letras = None
+
+# Siglas: como escrever para a voz soletrar, e o que o leitor de letras precisa ouvir.
+# Dica: termine a sigla com pausa (vírgula ou ponto) para a última letra não grudar na palavra seguinte.
+SIGLAS = {
+    "IPVA": ("i-pê-vê-á", "ipe?ve?i?a"), "IPTU": ("i-pê-tê-ú", "ipe?te?u"),
+    "CET": ("cê-é-tê", "[cs]e?ete?"), "INSS": ("i-ene-esse-esse", "ie?ne?es+e?es+e?"),
+}
+
+def siglas_erradas(texto, wav, sr):
+    """Quantas siglas do texto não foram ouvidas letra por letra (o Whisper adivinha a sigla; este modelo escreve só o som)."""
+    pend = [v[1] for k, v in SIGLAS.items() if re.search(rf"\b{k}\b", texto)]
+    if not pend: return 0
+    global _letras
+    if _letras is None:
+        from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+        nome = "jonatasgrosman/wav2vec2-large-xlsr-53-portuguese"
+        _letras = (Wav2Vec2Processor.from_pretrained(nome), Wav2Vec2ForCTC.from_pretrained(nome).eval())
+    proc, mod = _letras
+    with torch.no_grad():
+        lg = mod(proc(ta.functional.resample(wav[0], sr, 16000).numpy(), sampling_rate=16000, return_tensors="pt").input_values).logits
+    som = re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", proc.batch_decode(lg.argmax(-1))[0]).encode("ascii", "ignore").decode())
+    print("   som ouvido:", som, flush=True)
+    return sum(not re.search(p, som) for p in pend)
 def models():
     global _tts, _asr
     if _tts is None:
@@ -50,11 +73,13 @@ def trim_end(wav, sr, last_end, next_start):
 def synth(text, exaggeration=0.5, cfg=0.5, temperature=0.6, tries=4, log=print, ref=None):
     tts, asr = models()
     target = norm(text)
+    falado = text
+    for k, (fala, _) in SIGLAS.items(): falado = re.sub(rf"\b{k}\b", fala, falado)
     best = None
     for k in range(tries):
         torch.manual_seed(1234 + k)
-        tts.max_tokens = int(25 * (len(text) / 11.0) * 1.8) + 40
-        wav = tts.generate(text, language_id="pt", audio_prompt_path=ref, exaggeration=exaggeration, cfg_weight=cfg, temperature=temperature)
+        tts.max_tokens = int(25 * (len(falado) / 11.0) * 1.8) + 40
+        wav = tts.generate(falado, language_id="pt", audio_prompt_path=ref, exaggeration=exaggeration, cfg_weight=cfg, temperature=temperature)
         tmp = os.path.join(tempfile.gettempdir(), "_cb_tmp.wav"); ta.save(tmp, wav, tts.sr)
         segs, _ = asr.transcribe(tmp, language="pt", word_timestamps=True)
         words = []  # junta "R" "$" "6" ".890" num só token para a normalização entender
@@ -75,6 +100,7 @@ def synth(text, exaggeration=0.5, cfg=0.5, temperature=0.6, tries=4, log=print, 
         extra = len(got) - cut_i
         clip = trim_end(wav, tts.sr, ends[cut_i - 1] if got else None, starts[cut_i] if extra > 0 else None)
         log(f"   tentativa {k+1}: similaridade {best_r:.2f}, palavras extras cortadas {extra}")
-        if best is None or best_r > best[0]: best = (best_r, clip)
-        if best_r >= 0.9: break
+        erradas = siglas_erradas(text, clip, tts.sr); nota = best_r - erradas
+        if best is None or nota > best[0]: best = (nota, clip)
+        if nota >= 0.9: break
     return best[1], best[0], tts.sr

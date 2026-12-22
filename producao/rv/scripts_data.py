@@ -112,4 +112,15 @@ VIDEOS = {
   ("Manda PLANNER no direct do Insta 📩", "Quer a planilha? Manda planner no direct do Instagram: arroba planner financeiro vinte e sete.", "cta",
    {"label": "MANDA PLANNER", "icon": "📩", "sub": "no Insta @plannerfinanceiro27"}),
  ],
+ "janeiro": [
+  ("R$ 3.200. Essa conta chega em janeiro e quase ninguém separou.", "Três mil e duzentos reais. Essa conta chega em janeiro e quase ninguém separou.", "gancho", {}),
+  ("Olha este exemplo. O IPVA de um carro de R$ 50 mil em São Paulo: R$ 2.000.", "Olha este exemplo. O IPVA, de um carro de cinquenta mil reais em São Paulo: dois mil reais.", "ipva", {}),
+  ("Material escolar: R$ 600.", "Material escolar: seiscentos reais.", "material", {}),
+  ("Matrícula: R$ 450.", "Matrícula: quatrocentos e cinquenta reais.", "matricula", {}),
+  ("Primeira parcela do IPTU: R$ 150.", "Primeira parcela do IPTU. Cento e cinquenta reais.", "iptu", {}),
+  ("Total: R$ 3.200, fora o aluguel e o mercado.", "Total: três mil e duzentos reais, fora o aluguel e o mercado.", "total", {}),
+  ("Lança cada conta na planilha, ou até em um papel, antes de ela chegar.", "Lança cada conta na planilha, ou até em um papel, antes de ela chegar.", "planilha", {}),
+  ("Hoje às 19h eu mostro a maior delas: o IPVA. Pagar à vista ou parcelado?", "Hoje, às dezenove horas, eu mostro a maior delas: o IPVA. Pagar à vista ou parcelado?", "escolha", {}),
+  ("Me segue para não perder a parte 2.", "Me segue para não perder a parte dois.", "seguir", {}),
+ ],
 }
