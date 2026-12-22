@@ -86,7 +86,7 @@ VIDEOS = {
   ("Caiu o 13º? Antes de gastar, faz isso.", "Caiu o décimo terceiro? Antes de gastar, faz isso.", "hook",
    {"emoji": "💰", "title": "13º", "sub": "antes de gastar, faz isso"}),
   ("1. Quita a dívida de juros mais altos. 2. Separa IPVA, IPTU e material escolar. 3. O resto vai pra reserva.",
-   "Primeiro, quita a dívida de juros mais altos. Depois, separa o IPVA, o IPTU e o material escolar.", "stack",
+   "Primeiro, quita a dívida de juros mais altos. Depois, separa o IPVA, o IPTU, e o material escolar.", "stack",
    {"items": [["1️⃣ Dívida cara", "quita"], ["2️⃣ Contas de janeiro", "separa"], ["3️⃣ Reserva", "guarda"]]}),
   ("O resto vai pra reserva: janeiro chega cheio de boleto extra.", "O que sobrar vai pra reserva, porque janeiro chega cheio de boleto extra.", "question",
    {"emoji": "⏳", "text": "Janeiro chegando..."}),
