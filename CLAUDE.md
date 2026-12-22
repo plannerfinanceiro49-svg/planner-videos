@@ -64,7 +64,11 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - Não publique dados pessoais dos donos em vídeos, legendas, commits ou páginas.
 
 ## Estado atual (22/12/2026)
-- **Vídeos animados de 28/12 a 03/01 (21 vídeos, TikTok 10h, 13h e 19h): NÃO produza nem agende na rotina diária.** O dono aprovou o estilo e o agendamento em 22/12, e quem produz e agenda esses 21 é a thread "Melhorar os vídeos com animações". Esta linha será atualizada quando terminar. A rotina continua cuidando de números, comentários e das datas até 27/12.
+- **Vídeos animados de 28/12 a 03/01 (21 vídeos, TikTok 10h, 13h e 19h): NÃO produza nem agende na rotina diária.** Quem cuida é a thread "Melhorar os vídeos com animações". Os 21 estão prontos em `videos/Semana*.mp4`; legendas, datas e horas em `producao/rv/agenda_semana.json`.
+  - Agendados em 22/12: de seg 28/12 10h até sex 01/01 13h (14 vídeos). Isso encheu o limite de 20 posts do plano grátis: **a rotina não deve usar as vagas que abrirem em 23 e 24/12**, elas são dos próximos.
+  - Faltam agendar: `limite` (01/01 19h), `desafio6`, `reserva1`, `reserva2` (02/01) e `desafio7` (03/01 10h), conforme as vagas abrirem.
+  - `minimo1` e `minimo2` (03/01 13h e 19h) só depois do decreto do salário mínimo de R$ 1.743 no Diário Oficial. Se o valor mudar, refaça os dois.
+- Como fazer um vídeo animado novo (`producao/rv`): 1) texto em `src/animado/semana.py`; 2) desenho das cenas em `src/animado/storyboards.py`; 3) `python folha.py <chave> --mock` para ver as cenas antes da voz; 4) `python voz_semana.py <chave>` (cerca de 1 min por frase); 5) `python animar.py <chave>`; 6) `./render_animado.sh pasta:<chave> saida.mp4`; 7) ouça de novo com Whisper e confira os quadros.
 - Contas: TikTok pessoal (a conta comercial exige CNPJ; sem link na bio até 1.000 seguidores) e Instagram profissional @plannerfinanceiro27 (bio com link da Kiwify e resposta automática da Meta para PLANNER/LINK).
 - Vídeos prontos em `videos/`: Salario, Parcelas, Rotativo, Desafio, Orcamento, Decimo, Natal. Os 4 últimos já terminam com "Manda PLANNER no direct do Instagram".
 - Agendados na Metricool: 22/12 Orcamento, 23/12 Decimo, 24/12 Natal, 27/12 Desafio (TikTok 10h e Instagram 12h). Faltam 25 e 26/12, e os horários extras (13h e 19h) do TikTok.
