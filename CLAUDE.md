@@ -59,3 +59,12 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - Nada de depoimento inventado, resultado prometido ou número sem fonte. Exemplos aparecem marcados como exemplo.
 - Tráfego pago só quando um vídeo orgânico passar de 10 mil views e as vendas já pagarem o teste; custo máximo de R$ 11 por venda (sobra por venda: R$ 11,07).
 - Não publique dados pessoais dos donos em vídeos, legendas, commits ou páginas.
+
+## Estado atual (22/12/2026)
+- Contas: TikTok pessoal (a conta comercial exige CNPJ; sem link na bio até 1.000 seguidores) e Instagram profissional @plannerfinanceiro27 (bio com link da Kiwify e resposta automática da Meta para PLANNER/LINK).
+- Vídeos prontos em `videos/`: Salario, Parcelas, Rotativo, Desafio, Orcamento, Decimo, Natal. Os 4 últimos já terminam com "Manda PLANNER no direct do Instagram".
+- Agendados na Metricool: 22/12 Orcamento, 23/12 Decimo, 24/12 Natal, 27/12 Desafio (TikTok 10h e Instagram 12h). Faltam 25 e 26/12, e os horários extras (13h e 19h) do TikTok.
+- Números até 21/12 (TikTok): Salário 92 views, Parcelas 84, Rotativo 80. No Instagram, de 0 a 5 views por Reel.
+- Vendas: a API da Kiwify exige a chave secreta no corpo da requisição, e o cofre do ambiente só injeta chave no cabeçalho, então ela não é usada. Plano: ler os e-mails de venda da Kiwify pelo conector do Gmail, quando os donos conectarem.
+- Rede liberada no ambiente: docs.kiwify.com.br e public-api.kiwify.com, além das de produção.
+- Segurança: nunca peça senha nem chave pelo chat (use o formulário seguro); não use login ou robô nas contas; sempre poste com o selo de IA.
