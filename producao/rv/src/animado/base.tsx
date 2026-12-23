@@ -31,7 +31,7 @@ export const Etiqueta: React.FC<{ x: number; y: number; nome?: string; valor: st
       <rect x={-265} y={nome ? -120 : -75} width={530} height={nome ? 230 : 150} rx={34} fill={K} opacity={0.25} transform="translate(8 16)" />
       <rect x={-265} y={nome ? -120 : -75} width={530} height={nome ? 230 : 150} rx={34} fill={cor} stroke={K} strokeWidth={10} />
       {nome && <T x={0} y={-52} t={nome} s={46} c={COR.branco} />}
-      <T x={0} y={nome ? 66 : 38} t={valor} s={valor.length > 6 ? 100 : 112} c={COR.branco} />
+      <T x={0} y={nome ? 66 : 38} t={valor} s={valor.length > 8 ? 88 : valor.length > 6 ? 100 : 112} c={COR.branco} />
     </g>
   );
 

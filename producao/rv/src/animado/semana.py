@@ -201,6 +201,77 @@ Não tem dívida? / Junta os dois 40=Junta os dois quarenta / e guarda R$ 880.=e
 Tem mais de uma? / A planilha mostra / qual pagar primeiro.
 Comenta / para onde vai o seu / e me segue.
 """,
+"ceia": """
+R$ 25 por pessoa.=Vinte e cinco reais por pessoa. / É a conta da ceia / que evita susto no mercado.
+Neste exemplo, / são 10 pessoas=são dez pessoas / e R$ 250 no total.=e duzentos e cinquenta reais no total.
+Primeiro você define o teto, / depois o cardápio.
+Divide assim: / R$ 120 no prato principal,=cento e vinte reais no prato principal, / R$ 80=oitenta reais / nos acompanhamentos / e R$ 50 na sobremesa.=e cinquenta reais na sobremesa.
+Vai juntar a família? / Cada um leva um prato, / e ninguém paga tudo sozinho.
+No mercado, / leva a lista pronta / e soma no celular / antes de chegar no caixa.
+Passou do teto? / Troca um item, / não o limite.
+Me segue, / que às 19h eu mostro=que às dezenove horas eu mostro / como gastar menos / com os presentes.
+""",
+"presentes": """
+R$ 400 em presentes=Quatrocentos reais em presentes / podem virar R$ 50.=podem virar cinquenta reais.
+No exemplo, / você tem 8 pessoas=você tem oito pessoas / para presentear, / com R$ 50 cada uma.=com cinquenta reais cada uma.
+Comprando para todo mundo, / você gasta R$ 400.=você gasta quatrocentos reais.
+No amigo secreto, / você compra um só: / R$ 50.=cinquenta reais.
+Sobram R$ 350=Sobram trezentos e cinquenta reais / para as contas de janeiro.
+Deixou para a última hora? / Faz o sorteio hoje, / no grupo da família.
+E combina o valor antes, / para ninguém / se apertar.
+Na sua casa / tem amigo secreto? / Comenta aqui / e me segue.
+""",
+"parcela10": """
+O presente de hoje / pode terminar de ser pago / só em outubro.
+No exemplo, / um presente de R$ 300=um presente de trezentos reais / em 10 vezes de R$ 30.=em dez vezes de trinta reais.
+R$ 30 parece pouco.=Trinta reais parece pouco. / Mas a primeira pode vir em janeiro, / e a última, em outubro.
+E se forem quatro / presentes assim? / São R$ 120 por mês.=São cento e vinte reais por mês.
+Em janeiro, / isso chega junto com o IPVA=isso chega junto com o IPVA, / e o material escolar.
+Antes de passar o cartão, / pergunta: cabe / em até 3 vezes?=em até três vezes?
+Se não cabe, / talvez o presente / esteja caro demais / para este mês.
+Salva este vídeo / para lembrar na loja / e me segue.
+""",
+"familia": """
+O Natal de 2027=O Natal de dois mil e vinte e sete / pode chegar pago: / R$ 1.200.=mil e duzentos reais.
+E dá para combinar / na ceia de hoje, / com toda a família.
+No exemplo, / 5 pessoas da família=cinco pessoas da família / guardam R$ 20 por mês.=guardam vinte reais por mês.
+Juntas, são R$ 100 por mês.=Juntas, são cem reais por mês. / Em 12 meses,=Em doze meses, / R$ 1.200.=mil e duzentos reais.
+Ajuda na ceia / e nos presentes / sem depender do cartão.
+Uma pessoa guarda o dinheiro / e mostra o saldo / no grupo todo mês.
+Combina hoje / e começa em janeiro.
+Manda este vídeo / no grupo da família / e me segue. / Feliz Natal!
+""",
+"ganhou": """
+Ganhou R$ 100 de Natal?=Ganhou cem reais de Natal? / Divide antes / de gastar.
+Dinheiro de presente / acaba rápido / quando não tem plano.
+Então separa esse dinheiro / em três partes.
+R$ 50 para a conta=Cinquenta reais para a conta / mais urgente de janeiro.
+R$ 30 para a reserva.=Trinta reais para a reserva.
+E R$ 20 para você,=E vinte reais para você, / sem culpa.
+Ganhou R$ 200?=Ganhou duzentos reais? / Dobra tudo: / 100, 60 e 40.=cem, sessenta e quarenta.
+Separa hoje, / antes que vire / lanche e aplicativo.
+Quanto você ganhou? / Comenta aqui / e me segue.
+""",
+"troca": """
+Você tem 7 dias=Você tem sete dias / para desistir / de uma compra pela internet.
+O prazo conta / de quando o produto chegou, / e não precisa / dizer o motivo.
+A loja devolve / tudo o que foi pago, / até o frete.
+Comprou na loja física? / Aí a regra muda.
+Sem defeito, / a loja só troca / se prometeu trocar.
+Tem defeito? / Você tem 90 dias=Você tem noventa dias / para reclamar / de um produto durável.
+Por isso, guarda a nota / e pergunta o prazo de troca / antes de tirar a etiqueta.
+Salva este vídeo, / manda para quem ganhou / o tamanho errado / e me segue.
+""",
+"ano": """
+3 números contam=Três números contam / como foi / o seu 2026.=o seu dois mil e vinte e seis.
+Um: quanto entrou. / No exemplo, / R$ 28.800.=vinte e oito mil e oitocentos reais.
+Dois: quanto saiu. / R$ 27.600.=Vinte e sete mil e seiscentos reais.
+Três: a diferença. / R$ 1.200,=Mil e duzentos reais, / ou R$ 100 por mês.=ou cem reais por mês.
+Deu negativo? / Tudo bem: agora / você sabe o tamanho.
+Para descobrir o seu, / abre o extrato / e soma mês por mês.
+Em 2027,=Em dois mil e vinte e sete, / a planilha mostra isso: / quanto entrou, / quanto saiu / e quanto sobrou.
+Me segue, / que domingo tem / o Desafio 52 semanas.=o Desafio cinquenta e duas semanas.
+""",
 }
 def cenas(chave):
     """[[(tela, fala), ...], ...]"""
