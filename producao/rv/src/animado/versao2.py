@@ -38,7 +38,7 @@ V2 = {
 "teto": dict(capa=capa("DEVE R$ 1.000", "NO CARTÃO?", "*TEM LIMITE", fundo="vermelho", pose="treme"), cenas=[0, 1,
   piada("446?=Quatrocentos e quarenta e seis? / Parece número / de ônibus!", ("rua",), I("cartaz", -1, 540, 600, "cai", t="LINHA 446", sub="juros ao ano", s=110, c="amarelo", r=-3), humor="susto", pose="treme"), 2, 4, 6, 7]),
 "perguntas": dict(capa=capa("VAI PARCELAR", "A FATURA?", "*PERGUNTA ISSO", fundo="azul", humor="bravo", pose="aponta"), cenas=[0, 1, 2, 3,
-  piada("Eu só olhava a parcela. / Olha o tamanho / do meu cofrinho!", ROXO, I("pote", 1, 540, 830, "cai", n=.03, t="VAZIO", k=1), humor="cansado", pose="cintura"), 4, 5, 7]),
+  piada("Eu só olhava a parcela. / Agora, no meu pote, / só tem vento!", ROXO, I("pote", 1, 540, 830, "cai", n=.03, t="VAZIO", k=1), humor="cansado", pose="cintura"), 4, 5, 7]),
 "desafio3": dict(capa=capa("R$ 1.010", "*EM DEZEMBRO?!", fundo="vermelho", pose="treme"), cenas=[0, 1,
   piada("Em dezembro, / eu só tenho dinheiro / para a farofa!", FOGOS, I("sacola", 2, 540, 780, "cai", t="FAROFA", s=60, k=1.2), humor="cansado", pose="cintura"), 3, 4, 5, 8]),
 "quinze": dict(capa=capa("R$ 15 POR DIA", "*= R$ 5.475", fundo="laranja", itens=[obj("lanche", y=1540, k=1.35)], **LADO), cenas=[0, 1,
