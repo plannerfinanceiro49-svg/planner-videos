@@ -75,12 +75,12 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 
 ## Estado atual (23/12/2026, 8h45)
 - **Versão 2 (23/12): os 31 vídeos ainda não publicados foram refeitos** com capa no primeiro quadro, abertura nova e uma piada do porquinho. Estão em `videos/v2/`; endereço para a Metricool: `https://raw.githubusercontent.com/plannerfinanceiro49-svg/planner-videos/4458d44c54896613fcefd47535b2f6155a7f3e1d/videos/v2/<Arquivo>.mp4`. Todos os posts de 23/12 a 02/01 já usam a versão 2 com `videoCoverMilliseconds: 300`. Não volte aos arquivos antigos de `videos/`.
-- **Vídeo novo da rotina diária (por exemplo, 26/12) segue o estilo da versão 2** e também vai com `videoCoverMilliseconds: 300`.
+- **Vídeo novo da rotina diária segue o estilo da versão 2** e também vai com `videoCoverMilliseconds: 300`.
 - Em 10 posts de 28/12 a 01/01 a legenda também mudou para combinar com a piada. A legenda que vale é a da Metricool, não a de `agenda_semana.json`.
 - Capa em vídeo já publicado: o TikTok não deixa trocar; só apagando e postando de novo.
 - **Vídeos animados de 28/12 a 03/01 (21 vídeos, TikTok 10h, 13h e 19h): NÃO produza nem agende na rotina diária.** Quem cuida é a thread "Melhorar os vídeos com animações". Os 21 estão prontos em `videos/v2/Semana*.mp4`; legendas, datas e horas em `producao/rv/agenda_semana.json`.
   - **Limite de 20 posts da Metricool (situação em 23/12, 8h45): 20 agendados, 0 vagas.** Só conta post agendado; rascunho (`draft: true`) não conta. Cada post publicado abre uma vaga: 4 no dia 23/12 (10h, 12h, 13h e 19h) e 4 no dia 24/12.
-  - **As vagas que abrirem até 27/12 de manhã são da rotina diária.** Use só para datas até 29/12, da mais próxima para a mais distante: **26/12 inteiro (vazio: TikTok 10h, 13h e 19h, Reel 12h)**, TikTok 13h e 19h de 27/12, e o Reel das 12h de 28 e 29/12. O TikTok de 28 e 29/12 já está completo.
+  - **De 23/12 a 27/12, as vagas são da thread "Melhorar os vídeos com animações"**, que está fazendo as historinhas do porquinho contra o Boleto: TikTok 23/12 21h, TikTok 26/12 10h, 13h e 19h, Reel 26/12 12h, TikTok 27/12 13h e 19h. **A rotina diária NÃO produz nem agenda nesses horários, mesmo que pareçam vazios.** Só depois de esses 7 posts estarem na Metricool a rotina usa as vagas que sobrarem, para o Reel das 12h de 28 e 29/12 (repita o melhor vídeo do dia anterior).
   - Agendados (animados): 28/12 e 29/12, 10h, 13h e 19h (6 vídeos).
   - Prontos na Metricool como **rascunho**, na data certa (9): 30/12 `desafio3`, `quinze`, `assinaturas`; 31/12 `desafio4`, `meta1`, `meta2`; 01/01 `desafio5` (10h), `janeiro3` (13h); 02/01 `desafio6` (10h). **Não apague nem recrie.** Para agendar: `updateScheduledPost` com `draft: false` e o resto igual.
   - Ainda fora da Metricool (4): `limite` (01/01 19h), `reserva1` (02/01 13h), `reserva2` (02/01 19h), `desafio7` (03/01 10h).
