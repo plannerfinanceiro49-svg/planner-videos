@@ -260,6 +260,6 @@ BOARDS = {
  seguir("DOMINGO", "Desafio 52 semanas", 0, 1)],
 }
 SELOS = {"desafio1": "DESAFIO 52 · EP. 1", "desafio2": "DESAFIO 52 · EP. 2", "desafio3": "DESAFIO 52 · EP. 3", "desafio4": "DESAFIO 52 · EP. 4", "desafio5": "DESAFIO 52 · EP. 5", "desafio6": "DESAFIO 52 · EP. 6", "desafio7": "DESAFIO 52 · EP. 7",
- "ipva2": "PARTE 2 · IPVA", "teto": "PARTE 1 · CARTÃO", "perguntas": "PARTE 2 · CARTÃO", "quinze": "PARTE 1 · GASTOS", "assinaturas": "PARTE 2 · GASTOS", "meta1": "PARTE 1 · META", "meta2": "PARTE 2 · META",
+ "ipva2": "PARTE 2 · IPVA", "teto": "PARTE 1 · CARTÃO", "perguntas": "PARTE 2 · CARTÃO", "quinze": "PARTE 1 · GASTOS", "assinaturas": "PARTE 2 · GASTOS", "meta1": "PARTE 1 · META", "meta2": "SUA META DE 2027",
  "janeiro3": "PARTE 1 · JANEIRO", "limite": "PARTE 2 · JANEIRO", "reserva1": "PARTE 1 · RESERVA", "reserva2": "PARTE 2 · RESERVA", "minimo1": "PARTE 1 · SALÁRIO", "minimo2": "PARTE 2 · SALÁRIO",
  "ceia": "PARTE 1 · NATAL", "presentes": "PARTE 2 · NATAL", "parcela10": "COMPRA DE NATAL", "familia": "NATAL 2027", "ganhou": "DINHEIRO DE NATAL", "troca": "TROCA DE PRESENTE", "ano": "SEU 2026"}

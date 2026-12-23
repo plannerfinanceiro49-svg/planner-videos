@@ -1,9 +1,10 @@
 import React from "react";
 import { staticFile } from "remotion";
 import { COR, Etiqueta, K, Moeda, T, ip, mola } from "./base";
+import { Boleto } from "./Boleto";
 import { Caderno, Carrinho, Carro, Casa, Chave, Envelope, Escola, Lapis, Mochila } from "./objetos";
 /** f: quadros desde que o elemento entrou; at(n): quadros desde o trecho n da cena (negativo = ainda não chegou) */
-export type El = { f: number; g: number; at: (n: number) => number; p: any };
+export type El = { f: number; g: number; at: (n: number) => number; p: any; fala?: number };
 const L = { stroke: K, strokeWidth: 9, strokeLinejoin: "round" as const };
 const cor = (c?: string) => (c ? (COR as any)[c] ?? c : undefined);
 const Placa: React.FC<{ w: number; h: number; c?: string; rx?: number; children?: React.ReactNode }> = ({ w, h, c = "#fff", rx = 34, children }) => (
@@ -67,8 +68,14 @@ const Dedo = ({ f }: El) => <g transform={`rotate(${Math.sin(f / 5) * 8})`}><pat
 const Cadeado = ({ p }: El) => <g><path d="M-70 -90 V-150 Q-70 -220 0 -220 Q70 -220 70 -150 V-90" fill="none" {...L} strokeWidth={36} /><path d="M-70 -90 V-150 Q-70 -220 0 -220 Q70 -220 70 -150 V-90" fill="none" stroke="#C9C2D3" strokeWidth={18} /><rect x={-120} y={-100} width={240} height={190} rx={30} fill={COR.amarelo} {...L} /><circle cy={-20} r={24} fill={K} /><path d="M0 -20 V40" stroke={K} strokeWidth={18} />{p.t && <T x={0} y={160} t={p.t} s={50} c="#fff" o={K} />}</g>;
 const Contrato = ({ p }: El) => <Placa w={330} h={420} rx={16}><T x={0} y={-130} t={p.t ?? "PROPOSTA"} s={46} c={COR.vermelho} />{[-80, -40, 0, 40].map((y) => <path key={y} d={`M-125 ${y} H125`} stroke="#C9C2D3" strokeWidth={13} />)}<path d="M-110 130 q30 -50 50 0 t50 0 t60 -10" fill="none" stroke={COR.azul} strokeWidth={9} /><path d="M-125 155 H125" stroke={K} strokeWidth={6} /></Placa>;
 
+/** tela real da planilha (dados fictícios): p.v = enquadramentos [trecho, x, y, largura] em pixels da imagem; p.m = marcas [trecho, x, y, w, h] */
+const Tela = ({ p, at }: El) => { const W = 920, H = p.h ?? 760, vs = p.v as number[][]; let r = vs[0].slice(1); vs.slice(1).forEach(([e, ...n]) => { const t = ip(at(e), 0, 14); r = r.map((v, i) => v + (n[i] - v) * t); });
+  const z = W / r[2]; return <g><rect x={-W / 2 - 12} y={-H / 2 - 62} width={W + 40} height={H + 96} rx={30} fill={K} opacity={0.25} /><rect x={-W / 2 - 20} y={-H / 2 - 74} width={W + 40} height={H + 96} rx={30} fill="#3B2F45" {...L} />{[COR.vermelho, COR.amarelo, COR.verdeClaro].map((c, i) => <circle key={i} cx={-W / 2 + 20 + i * 42} cy={-H / 2 - 36} r={13} fill={c} />)}<T x={60} y={-H / 2 - 22} t="Dados de exemplo" s={40} c="#fff" />
+  <clipPath id="tela3"><rect x={-W / 2} y={-H / 2} width={W} height={H} rx={10} /></clipPath><g clipPath="url(#tela3)"><rect x={-W / 2} y={-H / 2} width={W} height={H} fill="#F4F6F9" /><g transform={`translate(${-W / 2} ${-H / 2}) scale(${z}) translate(${-r[0]} ${-r[1]})`}><image href={staticFile(p.img)} width={p.iw} height={p.ih} />
+  {(p.m ?? []).map(([e, x, y, w, h]: number[], i: number) => { const k = ip(at(e), 8, 18); return k <= 0 ? null : <rect key={i} x={x} y={y} width={w * k} height={h} rx={10} fill="none" stroke={COR.vermelho} strokeWidth={11 / z} />; })}</g></g></g>; };
+
 export const EL: Record<string, React.FC<El>> = {
-  texto: Texto, eti: Eti, cartaz: Cartaz, cartao: Cartao, pilha: Pilha, pote: Pote, colunas: Colunas, calendario: Calendario, relogio: Relogio, celular: Celular, prancheta: Prancheta, notebook: Notebook, banco: Banco, monstro: Monstro,
+  boleto: Boleto, tela: Tela, texto: Texto, eti: Eti, cartaz: Cartaz, cartao: Cartao, pilha: Pilha, pote: Pote, colunas: Colunas, calendario: Calendario, relogio: Relogio, celular: Celular, prancheta: Prancheta, notebook: Notebook, banco: Banco, monstro: Monstro,
   lanche: Lanche, sacola: Sacola, tv: Tv, check: Check, xis: Xis, teto: Teto, pneu: Pneu, remedio: Remedio, chuveiro: Chuveiro, escada: Escada, barra: Barra, grade: Grade, balao: Balao, comentario: Comentario, seguir: Seguir, confete: Confete, taca: Taca, nuvem: Nuvem, dedo: Dedo, cadeado: Cadeado, contrato: Contrato,
   moeda: ({ f }) => <Moeda x={0} y={0} r={70} giro={Math.max(0.12, Math.abs(Math.cos(f / 6)))} />, envelope: ({ p }) => <Envelope t={p.t} />, carro: ({ g }) => <Carro roda={g * 9} />, casa: () => <Casa />, escola: () => <Escola />, mochila: () => <Mochila />, carrinho: () => <Carrinho />, chave: () => <Chave />, lapis: () => <Lapis />, caderno: () => <Caderno />,
 };

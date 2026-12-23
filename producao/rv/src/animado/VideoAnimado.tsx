@@ -53,14 +53,14 @@ const Legenda: React.FC<{ cenas: Cena[]; zero: number }> = ({ cenas, zero }) => 
   const f = useCurrentFrame(), ms = (f / FPS) * 1000; if (f < zero - 4) return null;
   const todos = cenas.flatMap((c) => c.trechos), i = todos.findIndex((t, k) => ms >= t.s - 40 && ms < Math.min(t.e + 350, (todos[k + 1]?.s ?? 1e9) - 40));
   if (i < 0) return null;
-  const oinc = cenas.some((c) => c.dados?.voz && c.trechos.includes(todos[i]));
+  const quem = cenas.find((c) => c.trechos.includes(todos[i]))?.dados?.voz;
   const t = todos[i], valor = t.t.includes("R$"), pals = t.t.replace(/R\$ (?=\d|\?)/g, "R$\u00a0").split(" ");
   const pop = spring({ frame: f - q(t.s - 40), fps: FPS, config: { damping: 13, mass: 0.4 } });
   return (
     <div style={{ position: "absolute", top: 1440, left: 80, right: 80, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 24px", scale: String(interpolate(pop, [0, 1], [0.75, 1])) }}>
       {pals.map((w, k) => {
         const on = valor || /\d/.test(t.t) || (t.w.length === pals.length && ms >= t.w[k][0] - 30);
-        return <span key={k} style={{ fontFamily: FONTE, fontWeight: 900, fontSize: valor ? 104 : 82, lineHeight: 1.12, color: on ? (oinc ? "#FFB3D1" : COR.amarelo) : "#fff", WebkitTextStroke: `16px ${K}`, paintOrder: "stroke fill" }}>{w}</span>;
+        return <span key={k} style={{ fontFamily: FONTE, fontWeight: 900, fontSize: valor ? 104 : 82, lineHeight: 1.12, color: on ? (quem === "porco" ? "#FFB3D1" : quem === "boleto" ? "#9BE3FF" : COR.amarelo) : "#fff", WebkitTextStroke: `16px ${K}`, paintOrder: "stroke fill" }}>{w}</span>;
       })}
     </div>
   );

@@ -83,3 +83,4 @@ for k, v in V2.items():
     linhas, boards = SEMANA[k].strip().splitlines(), BOARDS[k]
     novas = [(linhas[c], boards[c]) if isinstance(c, int) else c for c in v["cenas"]]
     SEMANA[k] = "\n".join(l for l, _ in novas); BOARDS[k] = [b for _, b in novas]
+import historias  # episódios do porquinho contra o boleto (registra falas, desenhos, selos e capas)

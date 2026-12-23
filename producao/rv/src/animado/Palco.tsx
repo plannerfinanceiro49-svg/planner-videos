@@ -65,14 +65,14 @@ export const IMPACTO: Record<string, number> = { cai: 8, carimbo: 7 };
 
 export const Palco: React.FC<{ f: number; d: number; c: number[]; dados: CenaDados; zero?: number }> = ({ f, d, c, dados, zero = 0 }) => {
   const q = (n: number) => Math.max(zero, n < 0 ? 0 : c[Math.min(Math.floor(n), c.length - 1)] - 4 + Math.round((n % 1) * 30)); // zero: quando a capa sai
-  const boca = dados.voz && f > c[0] - 3 && f < d - 5 ? 0.5 + 0.5 * Math.sin(f / 1.5) : undefined;
+  const mexe = dados.voz && f > c[0] - 3 && f < d - 5 ? 0.5 + 0.5 * Math.sin(f / 1.5) : undefined, boca = dados.voz === "porco" ? mexe : undefined;
   let tx = 0, ty = 0;
   dados.itens.forEach((it) => { const h = IMPACTO[it.a ?? ""]; if (h) { const [a, b] = tremor(f, q(it.em) + h, 20, 12); tx += a; ty += b; } });
   const desenha = (it: Item, i: number) => {
     const u = f - q(it.em); if (u < 0 || (it.ate !== undefined && f > q(it.ate) + 7)) return null;
     const E = EL[it.e]; if (!E) throw new Error("elemento desconhecido: " + it.e);
     const n = entra(it.a ?? "pop", u), sai = it.ate !== undefined ? 1 - ip(f, q(it.ate), q(it.ate) + 7) : 1, k = (it.k ?? 1) * sai;
-    return <React.Fragment key={i}><g transform={`translate(${it.x + n.x} ${it.y + n.y + Math.sin((f + i * 23) / 13) * (it.a === "fixo" || it.a === "cai" ? 0 : 5)}) rotate(${(it.r ?? 0) + n.r}) scale(${k * n.sx} ${k * n.sy})`}><E f={u} g={f} at={(m) => f - q(m)} p={it.p ?? {}} /></g>{it.a === "cai" && <Poeira x={it.x} y={it.y + 6} f={f} d={q(it.em) + 8} larg={230 * (it.k ?? 1)} />}</React.Fragment>;
+    return <React.Fragment key={i}><g transform={`translate(${it.x + n.x} ${it.y + n.y + Math.sin((f + i * 23) / 13) * (it.a === "fixo" || it.a === "cai" ? 0 : 5)}) rotate(${(it.r ?? 0) + n.r}) scale(${k * n.sx} ${k * n.sy})`}><E f={u} g={f} at={(m) => f - q(m)} p={it.p ?? {}} fala={dados.voz === "boleto" && it.p?.fala !== false ? mexe : undefined} /></g>{it.a === "cai" && <Poeira x={it.x} y={it.y + 6} f={f} d={q(it.em) + 8} larg={230 * (it.k ?? 1)} />}</React.Fragment>;
   };
   return (
     <g transform={`translate(${540 + tx} ${900 + ty}) scale(${ip(f, 0, Math.max(d, 60), 1, 1.05, Easing.linear)}) translate(-540 -900)`}>
