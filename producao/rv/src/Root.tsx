@@ -1,6 +1,7 @@
 import { Composition, staticFile } from "remotion";
 import { PlannerVideo } from "./Video";
 import { VideoAnimado, Folha, DadosAnimado } from "./animado/VideoAnimado";
+import { CapaSolta, CapaDados } from "./animado/Capa";
 import janeiroAnimado from "../public/janeiro/animado.json";
 import { salario, parcelas, rotativo, desafio, orcamento, decimo, natal } from "./data";
 
@@ -33,6 +34,8 @@ export const RemotionRoot: React.FC = () => (
         const data: DadosAnimado = await (await fetch(staticFile(`${props.pasta}/animado.json`))).json();
         return { props: { ...props, data }, durationInFrames: Math.ceil((data.durationMs / 1000) * FPS) };
       }} />
+    <Composition id="CapaSolta" component={CapaSolta} fps={FPS} width={1080} height={1920} durationInFrames={40}
+      defaultProps={{ d: { l: ["TÍTULO"], fundo: "roxo", humor: "feliz", pose: "cima", itens: [], x: 540, k: 1.7 } as CapaDados, selo: undefined as string | undefined }} />
     <Composition id="Folha" component={Folha} fps={FPS} width={1080} height={1920} durationInFrames={9000}
       defaultProps={{ videos: {} as Record<string, DadosAnimado>, pontos: [] as [string, number][] }} />
   </>

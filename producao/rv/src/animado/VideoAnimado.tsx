@@ -4,22 +4,23 @@ import { Audio } from "@remotion/media";
 import { COR, FONTE, K, ip } from "./base";
 import { CENAS } from "./cenas";
 import { CenaDados, Palco } from "./Palco";
+import { Capa, CapaDados, fimDaCapa } from "./Capa";
 
 type Trecho = { t: string; s: number; e: number; w: [number, number][] };
 type Cena = { kind: string; startMs: number; endMs: number; soma?: number; trechos: Trecho[]; dados?: CenaDados };
-export type DadosAnimado = { durationMs: number; cenas: Cena[]; selo?: string };
+export type DadosAnimado = { durationMs: number; cenas: Cena[]; selo?: string; capa?: CapaDados };
 const FPS = 30, q = (ms: number) => Math.round((ms / 1000) * FPS);
 const TROCA = 8;
 const inicio = (cs: Cena[], i: number) => (i === 0 ? 0 : q(cs[i].startMs) - 5);
 
-const Quadro: React.FC<{ cena: Cena; ini: number; dur: number; primeira: boolean }> = ({ cena, ini, dur, primeira }) => {
+const Quadro: React.FC<{ cena: Cena; ini: number; dur: number; primeira: boolean; zero?: number }> = ({ cena, ini, dur, primeira, zero }) => {
   const f = useCurrentFrame(); const C = CENAS[cena.kind]; const c = cena.trechos.map((t) => q(t.s) - ini);
   const r = primeira ? 1300 : ip(f, 0, TROCA, 0, 1250);
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
         <clipPath id={"troca" + ini}><circle cx={540} cy={900} r={r} /></clipPath>
-        <g clipPath={r < 1240 ? `url(#troca${ini})` : undefined}>{cena.dados ? <Palco f={f} d={dur} c={c} dados={cena.dados} /> : <C f={f} d={dur} c={c} />}</g>
+        <g clipPath={r < 1240 ? `url(#troca${ini})` : undefined}>{cena.dados ? <Palco f={f} d={dur} c={c} dados={cena.dados} zero={zero} /> : <C f={f} d={dur} c={c} />}</g>
         {r < 1240 && <circle cx={540} cy={900} r={r} fill="none" stroke={K} strokeWidth={26} />}
       </svg>
     </AbsoluteFill>
@@ -48,17 +49,18 @@ const Contador: React.FC<{ cenas: Cena[] }> = ({ cenas }) => {
   );
 };
 
-const Legenda: React.FC<{ cenas: Cena[] }> = ({ cenas }) => {
-  const f = useCurrentFrame(), ms = (f / FPS) * 1000;
+const Legenda: React.FC<{ cenas: Cena[]; zero: number }> = ({ cenas, zero }) => {
+  const f = useCurrentFrame(), ms = (f / FPS) * 1000; if (f < zero - 4) return null;
   const todos = cenas.flatMap((c) => c.trechos), i = todos.findIndex((t, k) => ms >= t.s - 40 && ms < Math.min(t.e + 350, (todos[k + 1]?.s ?? 1e9) - 40));
   if (i < 0) return null;
+  const oinc = cenas.some((c) => c.dados?.voz && c.trechos.includes(todos[i]));
   const t = todos[i], valor = t.t.includes("R$"), pals = t.t.replace(/R\$ (?=\d|\?)/g, "R$\u00a0").split(" ");
   const pop = spring({ frame: f - q(t.s - 40), fps: FPS, config: { damping: 13, mass: 0.4 } });
   return (
     <div style={{ position: "absolute", top: 1440, left: 80, right: 80, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 24px", scale: String(interpolate(pop, [0, 1], [0.75, 1])) }}>
       {pals.map((w, k) => {
         const on = valor || /\d/.test(t.t) || (t.w.length === pals.length && ms >= t.w[k][0] - 30);
-        return <span key={k} style={{ fontFamily: FONTE, fontWeight: 900, fontSize: valor ? 104 : 82, lineHeight: 1.12, color: on ? COR.amarelo : "#fff", WebkitTextStroke: `16px ${K}`, paintOrder: "stroke fill" }}>{w}</span>;
+        return <span key={k} style={{ fontFamily: FONTE, fontWeight: 900, fontSize: valor ? 104 : 82, lineHeight: 1.12, color: on ? (oinc ? "#FFB3D1" : COR.amarelo) : "#fff", WebkitTextStroke: `16px ${K}`, paintOrder: "stroke fill" }}>{w}</span>;
       })}
     </div>
   );
@@ -71,16 +73,17 @@ const Selo: React.FC<{ t: string }> = ({ t }) => (
 );
 
 export const VideoAnimado: React.FC<{ data: DadosAnimado; pasta: string; mudo?: boolean }> = ({ data, pasta, mudo }) => {
-  const durationInFrames = Math.ceil((data.durationMs / 1000) * FPS), cs = data.cenas;
+  const durationInFrames = Math.ceil((data.durationMs / 1000) * FPS), cs = data.cenas, zero = data.capa ? fimDaCapa(cs[0].trechos[1] && q(cs[0].trechos[1].s)) : 0;
   return (
     <AbsoluteFill style={{ background: K }}>
       {cs.map((c, i) => {
         const ini = inicio(cs, i), fim = i < cs.length - 1 ? inicio(cs, i + 1) : durationInFrames;
-        return <Sequence key={i} from={ini} durationInFrames={fim - ini + (i < cs.length - 1 ? TROCA : 0)} name={c.kind}><Quadro cena={c} ini={ini} dur={fim - ini} primeira={i === 0} /></Sequence>;
+        return <Sequence key={i} from={ini} durationInFrames={fim - ini + (i < cs.length - 1 ? TROCA : 0)} name={c.kind}><Quadro cena={c} ini={ini} dur={fim - ini} primeira={i === 0} zero={i === 0 && zero ? zero - 8 : 0} /></Sequence>;
       })}
       <Contador cenas={cs} />
-      <Legenda cenas={cs} />
+      <Legenda cenas={cs} zero={zero} />
       {data.selo && <Selo t={data.selo} />}
+      {data.capa && <Capa d={data.capa} dur={zero} selo={data.selo} />}
       {!mudo && <Audio src={staticFile(`${pasta}/voz_animada.wav`)} />}
       {!mudo && <Audio src={staticFile(`${pasta}/trilha.wav`)} />}
     </AbsoluteFill>

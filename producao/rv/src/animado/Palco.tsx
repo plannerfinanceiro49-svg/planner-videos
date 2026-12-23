@@ -8,7 +8,7 @@ import { EL } from "./elementos";
 /** Cena montada por dados (veja storyboards.py). `em`: trecho da fala em que algo acontece; a parte decimal soma até 1 s. */
 export type Item = { e: string; em: number; ate?: number; x: number; y: number; k?: number; r?: number; a?: string; atras?: boolean; p?: any };
 export type Pose = { em: number; pose?: string; humor?: Humor; x?: number; y?: number; k?: number };
-export type CenaDados = { fundo: [string, ...any[]]; porco?: Pose[]; itens: Item[] };
+export type CenaDados = { fundo: [string, ...any[]]; porco?: Pose[]; itens: Item[]; voz?: string };
 const L = { stroke: K, strokeWidth: 9, strokeLinejoin: "round" as const };
 const Predios = ({ y, c, jan, s = 1 }: any) => <g>{[260, 420, 330, 520, 300, 460, 380, 240, 480].map((h, i) => <g key={i}><rect x={-160 + i * 150} y={y - h * s} width={134} height={h * s + 9} rx={8} fill={c} />{jan && Array.from({ length: Math.floor((h * s) / 80) }).map((_, j) => [22, 78].map((w) => <rect key={w + "" + j} x={-160 + i * 150 + w} y={y - h * s + 28 + j * 76} width={34} height={42} rx={5} fill={jan} opacity={(i + j + w) % 3 ? 0.9 : 0.25} />))}</g>)}</g>;
 const Nuv = ({ x, y, s = 1 }: any) => <path transform={`translate(${x} ${y}) scale(${s})`} d="M-120 0 q-50 0 -44 -44 q8 -38 52 -32 q14 -56 74 -46 q42 8 50 44 q58 -16 72 30 q8 46 -44 48z" fill="#fff" opacity={0.92} />;
@@ -32,20 +32,20 @@ const Fundo: React.FC<{ d: [string, ...any[]]; f: number }> = ({ d: [t, a, b], f
 };
 
 type B = { E: [number, number]; D: [number, number]; rot?: number };
-const POSES: Record<string, B> = {
+export const POSES: Record<string, B> = {
   neutro: { E: [-205, -95], D: [205, -95] }, aponta: { E: [-205, -95], D: [215, -330] }, apontaE: { E: [-215, -330], D: [205, -95] }, lado: { E: [-205, -95], D: [265, -215] }, ladoE: { E: [-265, -215], D: [205, -95] },
   cima: { E: [-190, -340], D: [190, -340] }, pensa: { E: [-205, -95], D: [92, -118] }, segura: { E: [-150, -395], D: [150, -395] }, cintura: { E: [-150, -110], D: [150, -110] }, festa: { E: [-200, -340], D: [200, -340] }, treme: { E: [-185, -330], D: [185, -330] }, cai: { E: [-230, -120], D: [230, -120], rot: -90 },
 };
-const OLHAR: Record<string, [number, number]> = { neutro: [0, 0], aponta: [0.8, -0.9], apontaE: [-0.8, -0.9], lado: [1, 0], ladoE: [-1, 0], cima: [0, -1], pensa: [0.5, -0.9], segura: [0, -1], cintura: [0, 0], festa: [0, 0], treme: [0.3, -0.6], cai: [0, 0] };
+export const OLHAR: Record<string, [number, number]> = { neutro: [0, 0], aponta: [0.8, -0.9], apontaE: [-0.8, -0.9], lado: [1, 0], ladoE: [-1, 0], cima: [0, -1], pensa: [0.5, -0.9], segura: [0, -1], cintura: [0, 0], festa: [0, 0], treme: [0.3, -0.6], cai: [0, 0] };
 
-const Porco: React.FC<{ ps: Pose[]; f: number; q: (n: number) => number }> = ({ ps, f, q }) => {
+const Porco: React.FC<{ ps: Pose[]; f: number; q: (n: number) => number; boca?: number }> = ({ ps, f, q, boca }) => {
   let i = 0; ps.forEach((p, k) => { if (f >= q(p.em)) i = k; });
   const cheio = (k: number) => ps.slice(0, k + 1).reduce((a, p) => ({ ...a, ...p }), { x: 540, y: 1385, k: 1, pose: "neutro", humor: "feliz" } as any);
   const a = cheio(Math.max(0, i - 1)), b = cheio(i), ini = q(ps[i].em), t = i ? ip(f, ini, ini + 7) : 1, u = f - ini;
   const m = (x: number, y: number) => x + (y - x) * t, A = POSES[a.pose], C = POSES[b.pose], mao = (l: "E" | "D"): [number, number] => [m(A[l][0], C[l][0]), m(A[l][1], C[l][1]) + (b.pose.startsWith("aponta") || b.pose.startsWith("lado") ? Math.sin(f / 5) * 9 : 0)];
   const anda = a.x !== b.x, dur = 16, tx = i && anda ? ip(f, ini, ini + dur) : 1;
   const x = a.x + (b.x - a.x) * tx + (b.pose === "treme" ? Math.sin(f * 1.9) * 6 : 0), pulo = b.pose === "festa" ? Math.abs(Math.sin(u / 5)) * 80 : anda && tx < 1 ? Math.abs(Math.sin(u / 2.4)) * 16 : i ? Math.max(0, Math.sin(Math.min(1, u / 9) * Math.PI)) * 34 : 0;
-  return <g><ellipse cx={x} cy={b.y + 6} rx={190 * b.k * (1 - pulo / 400)} ry={24} fill={K} opacity={0.24} /><Porquinho x={x} y={a.y + (b.y - a.y) * tx - pulo} s={b.k} f={f} humor={b.humor} olhar={OLHAR[b.pose]} E={mao("E")} D={mao("D")} rot={m(A.rot ?? 0, C.rot ?? 0) + (b.pose === "pensa" ? Math.sin(f / 12) * 4 : 0)} suor={b.humor === "cansado"} passo={anda && tx < 1 ? u / 2 : 0} sq={Math.sin(f / 9) * 0.012 + (i && u < 14 ? Math.exp(-u / 4) * 0.1 : 0)} /></g>;
+  return <g><ellipse cx={x} cy={b.y + 6} rx={190 * b.k * (1 - pulo / 400)} ry={24} fill={K} opacity={0.24} /><Porquinho x={x} y={a.y + (b.y - a.y) * tx - pulo} s={b.k} f={f} humor={b.humor} olhar={OLHAR[b.pose]} E={mao("E")} D={mao("D")} rot={m(A.rot ?? 0, C.rot ?? 0) + (b.pose === "pensa" ? Math.sin(f / 12) * 4 : 0)} suor={b.humor === "cansado"} boca={boca} passo={anda && tx < 1 ? u / 2 : 0} sq={Math.sin(f / 9) * 0.012 + (i && u < 14 ? Math.exp(-u / 4) * 0.1 : 0)} /></g>;
 };
 
 /** entrada: devolve deslocamento, escala e giro do elemento u quadros depois de aparecer */
@@ -63,8 +63,9 @@ const entra = (a: string, u: number) => {
 };
 export const IMPACTO: Record<string, number> = { cai: 8, carimbo: 7 };
 
-export const Palco: React.FC<{ f: number; d: number; c: number[]; dados: CenaDados }> = ({ f, d, c, dados }) => {
-  const q = (n: number) => (n < 0 ? 0 : c[Math.min(Math.floor(n), c.length - 1)] - 4 + Math.round((n % 1) * 30));
+export const Palco: React.FC<{ f: number; d: number; c: number[]; dados: CenaDados; zero?: number }> = ({ f, d, c, dados, zero = 0 }) => {
+  const q = (n: number) => Math.max(zero, n < 0 ? 0 : c[Math.min(Math.floor(n), c.length - 1)] - 4 + Math.round((n % 1) * 30)); // zero: quando a capa sai
+  const boca = dados.voz && f > c[0] - 3 && f < d - 5 ? 0.5 + 0.5 * Math.sin(f / 1.5) : undefined;
   let tx = 0, ty = 0;
   dados.itens.forEach((it) => { const h = IMPACTO[it.a ?? ""]; if (h) { const [a, b] = tremor(f, q(it.em) + h, 20, 12); tx += a; ty += b; } });
   const desenha = (it: Item, i: number) => {
@@ -77,8 +78,10 @@ export const Palco: React.FC<{ f: number; d: number; c: number[]; dados: CenaDad
     <g transform={`translate(${540 + tx} ${900 + ty}) scale(${ip(f, 0, Math.max(d, 60), 1, 1.05, Easing.linear)}) translate(-540 -900)`}>
       <Fundo d={dados.fundo} f={f} />
       {dados.itens.map((it, i) => (it.atras ? desenha(it, i) : null))}
-      {dados.porco && <Porco ps={dados.porco} f={f} q={q} />}
+      {dados.porco && <Porco ps={dados.porco} f={f} q={q} boca={boca} />}
       {dados.itens.map((it, i) => (it.atras ? null : desenha(it, i)))}
     </g>
   );
 };
+/** elemento já parado em cena (capa) */
+export const desenhaFixo = (it: Item, i: number, f: number) => { const E = EL[it.e]; return <g key={i} transform={`translate(${it.x} ${it.y - Math.abs(Math.sin(f / 5 + 1)) * 24}) rotate(${(it.r ?? 0) + Math.sin(f / 4) * 5}) scale(${it.k ?? 1})`}><E f={60 + f} g={f} at={() => 60 + f} p={it.p ?? {}} /></g>; };

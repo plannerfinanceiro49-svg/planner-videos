@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 from roteiros import ANIMADOS, PAUSAS
 from semana import SEMANA, cenas as falas
 from storyboards import BOARDS, SELOS
+from versao2 import CAPAS
 from num2words import num2words
 SR = 44100
 
@@ -75,7 +76,7 @@ def alinhar(chave):
         cenas.append(c)
     if chave in BOARDS:
         for c, b in zip(cenas, BOARDS[chave]): c["dados"] = b
-    return {"durationMs": voz["durationMs"] + 900, "cenas": cenas, **({"selo": SELOS[chave]} if chave in SELOS else {})}
+    return {"durationMs": voz["durationMs"] + 900, "cenas": cenas, **({"selo": SELOS[chave]} if chave in SELOS else {}), **({"capa": CAPAS[chave]} if chave in BOARDS else {})}
 
 # ---------- sons ----------
 rng = np.random.default_rng(7)
@@ -109,10 +110,13 @@ def sons_janeiro(dados, por):
 MOEDAS = {"moeda", "pilha", "pote"}
 def sons_palco(dados, por):
     """efeitos a partir do storyboard: queda e carimbo batem, moeda tilinta, o resto estala"""
-    Q = 1000/30
+    Q = 1000/30; zero = 0
+    if "capa" in dados:  # pancada no primeiro quadro e passagem da capa para a cena (mesma conta de fimDaCapa em Capa.tsx)
+        zero = min(51, max(34, round(dados["cenas"][0]["trechos"][1]["s"]/Q)))*Q; por(baque(), 0, .8); por(caixa(), 60, .3); por(vento(), zero - 8*Q, .6); zero -= 8*Q
     for x in dados["cenas"]:
+        if x["dados"].get("voz"): por(mola_(), x["startMs"] - 5*Q, .45)
         t0 = x["startMs"] - 5*Q if x is not dados["cenas"][0] else 0; tr = x["trechos"]; usados = []
-        q = lambda n: t0 if n < 0 else tr[int(n)]["s"] - 4*Q + (n % 1)*1000
+        q = lambda n: max(zero, t0 if n < 0 else tr[int(n)]["s"] - 4*Q + (n % 1)*1000)
         for it in x["dados"]["itens"]:
             t = q(it["em"]); e = it["e"]; a = it["a"]
             if "em" in it["p"] and isinstance(it["p"]["em"], list):

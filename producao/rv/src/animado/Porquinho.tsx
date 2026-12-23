@@ -4,7 +4,7 @@ import { COR, K } from "./base";
 export type Humor = "feliz" | "susto" | "cansado" | "bravo" | "pensando" | "relax" | "tonto";
 type P = {
   x: number; y: number; s?: number; rot?: number; sq?: number; humor?: Humor; f: number;
-  olhar?: [number, number]; E?: [number, number]; D?: [number, number]; passo?: number; suor?: boolean; frente?: React.ReactNode;
+  olhar?: [number, number]; E?: [number, number]; D?: [number, number]; boca?: number; passo?: number; suor?: boolean; frente?: React.ReactNode;
 };
 
 const Braco: React.FC<{ lado: 1 | -1; mao: [number, number] }> = ({ lado, mao }) => {
@@ -18,7 +18,7 @@ const Braco: React.FC<{ lado: 1 | -1; mao: [number, number] }> = ({ lado, mao })
 };
 
 /** Mascote original: um cofrinho de barro rosado com short verde. A origem (0,0) fica entre os pés. */
-export const Porquinho: React.FC<P> = ({ x, y, s = 1, rot = 0, sq = 0, humor = "feliz", f, olhar = [0, 0], E = [-205, -95], D = [205, -95], passo = 0, suor, frente }) => {
+export const Porquinho: React.FC<P> = ({ x, y, s = 1, rot = 0, sq = 0, humor = "feliz", f, olhar = [0, 0], E = [-205, -95], D = [205, -95], passo = 0, boca, suor, frente }) => {
   const pisca = f % 78 > 73 ? 0.12 : 1;
   const susto = humor === "susto", cans = humor === "cansado", tonto = humor === "tonto";
   const p1 = Math.sin(passo) * 26, l1 = Math.max(0, Math.cos(passo)) * 22, l2 = Math.max(0, -Math.cos(passo)) * 22;
@@ -69,7 +69,8 @@ export const Porquinho: React.FC<P> = ({ x, y, s = 1, rot = 0, sq = 0, humor = "
             fill="none" stroke={K} strokeWidth={11} strokeLinecap="round" />
         </g>
       ))}
-      {susto ? <ellipse cx={0} cy={-138} rx={30} ry={24} fill="#7A2436" stroke={K} strokeWidth={8} />
+      {boca !== undefined ? <ellipse cx={0} cy={-134} rx={36} ry={7 + 27 * boca} fill="#7A2436" stroke={K} strokeWidth={8} />
+        : susto ? <ellipse cx={0} cy={-138} rx={30} ry={24} fill="#7A2436" stroke={K} strokeWidth={8} />
         : humor === "feliz" || humor === "relax" ? <path d="M-46 -158 Q0 -92 46 -158 Q0 -140 -46 -158 Z" fill="#7A2436" stroke={K} strokeWidth={8} />
           : humor === "pensando" ? <path d="M-24 -138 Q6 -150 34 -140" fill="none" stroke={K} strokeWidth={10} strokeLinecap="round" />
             : <path d="M-40 -132 Q-20 -152 0 -138 T40 -136" fill="none" stroke={K} strokeWidth={10} strokeLinecap="round" />}
