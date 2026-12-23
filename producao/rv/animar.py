@@ -76,7 +76,7 @@ def alinhar(chave):
         cenas.append(c)
     if chave in BOARDS:
         for c, b in zip(cenas, BOARDS[chave]): c["dados"] = b
-    return {"durationMs": voz["durationMs"] + 900, "cenas": cenas, **({"selo": SELOS[chave]} if chave in SELOS else {}), **({"capa": CAPAS[chave]} if chave in BOARDS else {})}
+    return {"durationMs": voz["durationMs"] + 900, "cenas": cenas, **({"selo": SELOS[chave]} if chave in SELOS else {}), **({"capa": CAPAS[chave]} if chave in CAPAS else {})}
 
 # ---------- sons ----------
 rng = np.random.default_rng(7)
