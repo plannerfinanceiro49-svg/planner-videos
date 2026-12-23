@@ -26,6 +26,16 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 5. Renderize: `npx remotion render src/index.ts <Id> ../../videos/<Id>.mp4 --codec=h264 --crf=20 --concurrency=4` (com `--browser-executable=/opt/pw-browsers/chromium` se existir).
 6. Olhe quadros do vídeo (ffmpeg) antes de publicar: texto cortado, palavras grudadas, números errados.
 
+## Estilo dos vídeos (versão 2, desde 23/12: pedido dos donos por mais humor, capa e retenção)
+- **Motivo:** nos 4 primeiros vídeos do TikTok a maioria saiu no primeiro segundo (tempo médio de 2,4 s a 5,4 s). O quadro 0 nascia quase vazio e virava uma capa em branco.
+- **Capa = primeiro quadro.** Todo vídeo novo precisa de uma `capa(...)` em `producao/rv/src/animado/versao2.py`: 2 ou 3 linhas curtas (3 a 7 palavras), valor em reais ou número, a linha com `*` sai em amarelo, porquinho com emoção forte. Tudo entre y=250 e y=1670 (a grade do perfil corta em 3:4).
+- **Uma piada do porquinho por vídeo**, no segundo terço: `piada(fala, fundo, itens...)`. Ele fala em 1ª pessoa, com voz mais aguda (automático), até 12 palavras; a cena seguinte responde com a informação séria. Humor leve: nada sobre corpo, religião, política ou sobre quem está endividado.
+- **Ritmo:** 6 a 8 cenas, 20 a 30 s. A voz entra em 0,05 s, sem silêncio inicial (`LEAD`), com 1,08x de velocidade.
+- Conferir as capas: `python folha.py <chaves> --mock --capas` gera `/tmp/folha/capas.jpg`.
+- Vídeo pronto sem capa: `./capa_em.sh <chave em SOLTAS> <video> <saida>` troca só a abertura.
+- Os finais ficam em `videos/v2/`. Ao agendar, use `videoCoverMilliseconds: 300` (TikTok pessoal não aceita imagem de capa pela Metricool, só um quadro do vídeo; o quadro 0,3 s é a capa). O link raw com o hash do commit evita a versão antiga em cache.
+- Capa de vídeo já publicado no TikTok não muda depois; só apagando e publicando de novo.
+
 ## Agendar (Metricool)
 - Marca `blogId` 9036034, fuso America/Sao_Paulo, rede `tiktok`.
 - Sempre: `privacyOption` PUBLIC_TO_EVERYONE, **`isAigc: true`** (voz de IA; regra do TikTok, os donos aceitaram) e **`commercialContentOwnBrand: true`** (vende produto próprio). `title` é obrigatório.
@@ -63,9 +73,13 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - Tráfego pago só quando um vídeo orgânico passar de 10 mil views e as vendas já pagarem o teste; custo máximo de R$ 11 por venda (sobra por venda: R$ 11,07).
 - Não publique dados pessoais dos donos em vídeos, legendas, commits ou páginas.
 
-## Estado atual (22/12/2026, 21h20)
-- **Vídeos animados de 28/12 a 03/01 (21 vídeos, TikTok 10h, 13h e 19h): NÃO produza nem agende na rotina diária.** Quem cuida é a thread "Melhorar os vídeos com animações". Os 21 estão prontos em `videos/Semana*.mp4`; legendas, datas e horas em `producao/rv/agenda_semana.json`.
-  - **Limite de 20 posts da Metricool (situação em 22/12, 21h20): 20 agendados, 0 vagas.** Só conta post agendado; rascunho (`draft: true`) não conta. Cada post publicado abre uma vaga: 4 no dia 23/12 (10h, 12h, 13h e 19h) e 4 no dia 24/12.
+## Estado atual (23/12/2026, 8h45)
+- **Versão 2 (23/12): os 31 vídeos ainda não publicados foram refeitos** com capa no primeiro quadro, abertura nova e uma piada do porquinho. Estão em `videos/v2/`; endereço para a Metricool: `https://raw.githubusercontent.com/plannerfinanceiro49-svg/planner-videos/4458d44c54896613fcefd47535b2f6155a7f3e1d/videos/v2/<Arquivo>.mp4`. Todos os posts de 23/12 a 02/01 já usam a versão 2 com `videoCoverMilliseconds: 300`. Não volte aos arquivos antigos de `videos/`.
+- **Vídeo novo da rotina diária (por exemplo, 26/12) segue o estilo da versão 2** e também vai com `videoCoverMilliseconds: 300`.
+- Em 10 posts de 28/12 a 01/01 a legenda também mudou para combinar com a piada. A legenda que vale é a da Metricool, não a de `agenda_semana.json`.
+- Capa em vídeo já publicado: o TikTok não deixa trocar; só apagando e postando de novo.
+- **Vídeos animados de 28/12 a 03/01 (21 vídeos, TikTok 10h, 13h e 19h): NÃO produza nem agende na rotina diária.** Quem cuida é a thread "Melhorar os vídeos com animações". Os 21 estão prontos em `videos/v2/Semana*.mp4`; legendas, datas e horas em `producao/rv/agenda_semana.json`.
+  - **Limite de 20 posts da Metricool (situação em 23/12, 8h45): 20 agendados, 0 vagas.** Só conta post agendado; rascunho (`draft: true`) não conta. Cada post publicado abre uma vaga: 4 no dia 23/12 (10h, 12h, 13h e 19h) e 4 no dia 24/12.
   - **As vagas que abrirem até 27/12 de manhã são da rotina diária.** Use só para datas até 29/12, da mais próxima para a mais distante: **26/12 inteiro (vazio: TikTok 10h, 13h e 19h, Reel 12h)**, TikTok 13h e 19h de 27/12, e o Reel das 12h de 28 e 29/12. O TikTok de 28 e 29/12 já está completo.
   - Agendados (animados): 28/12 e 29/12, 10h, 13h e 19h (6 vídeos).
   - Prontos na Metricool como **rascunho**, na data certa (9): 30/12 `desafio3`, `quinze`, `assinaturas`; 31/12 `desafio4`, `meta1`, `meta2`; 01/01 `desafio5` (10h), `janeiro3` (13h); 02/01 `desafio6` (10h). **Não apague nem recrie.** Para agendar: `updateScheduledPost` com `draft: false` e o resto igual.
@@ -75,7 +89,7 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - Como fazer um vídeo animado novo (`producao/rv`): 1) texto em `src/animado/semana.py`; 2) desenho das cenas em `src/animado/storyboards.py`; 3) `python folha.py <chave> --mock` para ver as cenas antes da voz; 4) `python voz_semana.py <chave>` (cerca de 1 min por frase); 5) `python animar.py <chave>`; 6) `./render_animado.sh pasta:<chave> saida.mp4`; 7) ouça de novo com Whisper e confira os quadros.
 - Contas: TikTok pessoal (a conta comercial exige CNPJ; sem link na bio até 1.000 seguidores) e Instagram profissional @plannerfinanceiro27 (bio com link da Kiwify e resposta automática da Meta para PLANNER/LINK).
 - Vídeos prontos em `videos/`: Salario, Parcelas, Rotativo, Desafio, Orcamento, Decimo, Natal. Os 4 últimos já terminam com "Manda PLANNER no direct do Instagram".
-- **Natal animado, feito em 22/12 (7 vídeos, `videos/Natal*.mp4`; legendas e horários em `producao/rv/agenda_natal.json`):** 23/12 `ceia` 13h e `presentes` 19h; 24/12 `parcela10` 13h e `familia` 19h; 25/12 `ganhou` 10h, `troca` 13h (e Reel às 12h) e `ano` 19h. O `ano` termina prometendo o Desafio 52 no domingo (27/12 10h): não mude esse post de dia.
+- **Natal animado, feito em 22/12 e refeito em 23/12 (7 vídeos, `videos/v2/Natal*.mp4`; legendas e horários em `producao/rv/agenda_natal.json`):** 23/12 `ceia` 13h e `presentes` 19h; 24/12 `parcela10` 13h e `familia` 19h; 25/12 `ganhou` 10h, `troca` 13h (e Reel às 12h) e `ano` 19h. O `ano` termina prometendo o Desafio 52 no domingo (27/12 10h): não mude esse post de dia.
 - Agendados na Metricool (TikTok 10h e Reel 12h): 23/12 Decimo, 24/12 Natal, 27/12 Desafio. 23, 24 e 25/12 estão completos. Orcamento saiu em 22/12 nas duas redes.
 - Números até 22/12, 20h35. TikTok (views): Salário 92 (3 curtidas), Parcelas 84 (1), Rotativo 80 (0); 0 comentários, 0 seguidores. Instagram (Reels): Salário 5, Parcelas 3, Rotativo 0. O Orcamento ainda não tinha números na Metricool.
 - Comentários (Apify, 22/12): nenhum nos 4 vídeos do TikTok (perfil @planner.financeir29). Gasto da Apify no ciclo de 17/12 a 16/01: US$ 0,51.
