@@ -63,10 +63,10 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - Tráfego pago só quando um vídeo orgânico passar de 10 mil views e as vendas já pagarem o teste; custo máximo de R$ 11 por venda (sobra por venda: R$ 11,07).
 - Não publique dados pessoais dos donos em vídeos, legendas, commits ou páginas.
 
-## Estado atual (22/12/2026)
+## Estado atual (22/12/2026, 21h20)
 - **Vídeos animados de 28/12 a 03/01 (21 vídeos, TikTok 10h, 13h e 19h): NÃO produza nem agende na rotina diária.** Quem cuida é a thread "Melhorar os vídeos com animações". Os 21 estão prontos em `videos/Semana*.mp4`; legendas, datas e horas em `producao/rv/agenda_semana.json`.
-  - **Limite de 20 posts da Metricool (situação em 22/12, 16h30): 12 agendados, 8 vagas livres.** Só conta post agendado; rascunho (`draft: true`) não conta.
-  - **As 8 vagas são da rotina diária**, e também as que abrirem até 27/12 de manhã. Use só para datas até 29/12, da mais próxima para a mais distante: TikTok 13h e 19h de 23 e 24/12, os dias 25 e 26/12 inteiros (vazios), TikTok 13h e 19h de 27/12, e o Reel das 12h de 25, 26, 28 e 29/12. O TikTok de 28 e 29/12 já está completo.
+  - **Limite de 20 posts da Metricool (situação em 22/12, 21h20): 20 agendados, 0 vagas.** Só conta post agendado; rascunho (`draft: true`) não conta. Cada post publicado abre uma vaga: 4 no dia 23/12 (10h, 12h, 13h e 19h) e 4 no dia 24/12.
+  - **As vagas que abrirem até 27/12 de manhã são da rotina diária.** Use só para datas até 29/12, da mais próxima para a mais distante: **26/12 inteiro (vazio: TikTok 10h, 13h e 19h, Reel 12h)**, TikTok 13h e 19h de 27/12, e o Reel das 12h de 28 e 29/12. O TikTok de 28 e 29/12 já está completo.
   - Agendados (animados): 28/12 e 29/12, 10h, 13h e 19h (6 vídeos).
   - Prontos na Metricool como **rascunho**, na data certa (9): 30/12 `desafio3`, `quinze`, `assinaturas`; 31/12 `desafio4`, `meta1`, `meta2`; 01/01 `desafio5` (10h), `janeiro3` (13h); 02/01 `desafio6` (10h). **Não apague nem recrie.** Para agendar: `updateScheduledPost` com `draft: false` e o resto igual.
   - Ainda fora da Metricool (4): `limite` (01/01 19h), `reserva1` (02/01 13h), `reserva2` (02/01 19h), `desafio7` (03/01 10h).
@@ -75,8 +75,11 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - Como fazer um vídeo animado novo (`producao/rv`): 1) texto em `src/animado/semana.py`; 2) desenho das cenas em `src/animado/storyboards.py`; 3) `python folha.py <chave> --mock` para ver as cenas antes da voz; 4) `python voz_semana.py <chave>` (cerca de 1 min por frase); 5) `python animar.py <chave>`; 6) `./render_animado.sh pasta:<chave> saida.mp4`; 7) ouça de novo com Whisper e confira os quadros.
 - Contas: TikTok pessoal (a conta comercial exige CNPJ; sem link na bio até 1.000 seguidores) e Instagram profissional @plannerfinanceiro27 (bio com link da Kiwify e resposta automática da Meta para PLANNER/LINK).
 - Vídeos prontos em `videos/`: Salario, Parcelas, Rotativo, Desafio, Orcamento, Decimo, Natal. Os 4 últimos já terminam com "Manda PLANNER no direct do Instagram".
-- Agendados na Metricool: 22/12 Orcamento, 23/12 Decimo, 24/12 Natal, 27/12 Desafio (TikTok 10h e Instagram 12h). Faltam 25 e 26/12, e os horários extras (13h e 19h) do TikTok.
-- Números até 21/12 (TikTok): Salário 92 views, Parcelas 84, Rotativo 80. No Instagram, de 0 a 5 views por Reel.
+- **Natal animado, feito em 22/12 (7 vídeos, `videos/Natal*.mp4`; legendas e horários em `producao/rv/agenda_natal.json`):** 23/12 `ceia` 13h e `presentes` 19h; 24/12 `parcela10` 13h e `familia` 19h; 25/12 `ganhou` 10h, `troca` 13h (e Reel às 12h) e `ano` 19h. O `ano` termina prometendo o Desafio 52 no domingo (27/12 10h): não mude esse post de dia.
+- Agendados na Metricool (TikTok 10h e Reel 12h): 23/12 Decimo, 24/12 Natal, 27/12 Desafio. 23, 24 e 25/12 estão completos. Orcamento saiu em 22/12 nas duas redes.
+- Números até 22/12, 20h35. TikTok (views): Salário 92 (3 curtidas), Parcelas 84 (1), Rotativo 80 (0); 0 comentários, 0 seguidores. Instagram (Reels): Salário 5, Parcelas 3, Rotativo 0. O Orcamento ainda não tinha números na Metricool.
+- Comentários (Apify, 22/12): nenhum nos 4 vídeos do TikTok (perfil @planner.financeir29). Gasto da Apify no ciclo de 17/12 a 16/01: US$ 0,51.
+- Para narrar mais rápido: dois processos de `voz_semana.py` com chaves diferentes, `NUCLEOS=2 OMP_NUM_THREADS=2` e um `TMPDIR` próprio para cada um (o nome do áudio temporário é fixo). Evite "ceia" no fim da frase: a voz engole.
 - Vendas: a API da Kiwify exige a chave secreta no corpo da requisição, e o cofre do ambiente só injeta chave no cabeçalho, então ela não é usada. Plano: ler os e-mails de venda da Kiwify pelo conector do Gmail, quando os donos conectarem.
 - Rede liberada no ambiente: docs.kiwify.com.br e public-api.kiwify.com, além das de produção.
 - Segurança: nunca peça senha nem chave pelo chat (use o formulário seguro); não use login ou robô nas contas; sempre poste com o selo de IA.
