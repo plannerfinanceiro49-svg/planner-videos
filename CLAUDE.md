@@ -100,6 +100,8 @@ Decisão dos donos em 23/12: **2 vídeos por dia no TikTok, 10h e 19h, a partir 
 - Guardados: `desafio6` (rascunho em 16/01), `meta1` (rascunho em 31/01, só faz sentido com uma parte 2 às 19h), TikTok `natal` (rascunho, não ativar: é de Natal), `minimo1` e `minimo2` (só com o decreto de R$ 1.743 publicado; entram juntos no mesmo dia).
 - Situação em 23/12, 11h: de 23/12 a 30/12 está tudo agendado (a Metricool aceitou 22 posts agendados, acima dos 20 anotados antes; confira se todos saem). De 31/12 em diante são rascunhos, ativados pela thread em 27/12 às 12h30 e 28/12 às 10h30. Só faltam na Metricool a historinha nova de 06/01 19h e `minimo1`/`minimo2`.
 - Rascunho na Metricool é reserva, não vaga: os pares do mesmo dia não podem ser separados.
+- Testes para as próximas historinhas (a partir de 06/01 19h; um por episódio, para saber o que funcionou). Fonte: relatório https://claude.ai/artifact/7pYK4TEg1b5AhF9DGJVnmu. Copie só a estrutura, nunca personagem, fala ou desenho.
+  1. Corrente de problemas: cada solução abre o próximo "mas", 40 a 50 s. 2. Fala 15% mais rápida, se continuar clara. 3. Rosto gigante de susto quando o valor aparece. 4. Um episódio para salvar (calendário do Boleto 2027, datas de fonte oficial) e um para mandar a alguém (casal dividindo contas). 5. Quantidade desenhada em vez de número. 6. Um só pedido no final.
 - Falas e desenhos das historinhas: `producao/rv/src/animado/historias.py` (quem fala: narrador, `porco` ou `boleto`); vilão em `Boleto.tsx`; finais em `videos/v2/`.
 - `public/painel.png` é a captura do planner com dados fictícios e números no formato brasileiro. A planilha continua fora deste repositório.
 
