@@ -34,7 +34,7 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - Conferir as capas: `python folha.py <chaves> --mock --capas` gera `/tmp/folha/capas.jpg`.
 - Vídeo pronto sem capa: `./capa_em.sh <chave em SOLTAS> <video> <saida>` troca só a abertura.
 - Os finais ficam em `videos/v2/`. Ao agendar, use `videoCoverMilliseconds: 300` (TikTok pessoal não aceita imagem de capa pela Metricool, só um quadro do vídeo; o quadro 0,3 s é a capa). O link raw com o hash do commit evita a versão antiga em cache.
-- Capa de vídeo já publicado no TikTok não muda depois; só apagando e publicando de novo.
+- Capa de vídeo já publicado no TikTok: segundo guias de 2026, dá para trocar pelo aplicativo do celular, uma vez por dia e até 7 dias depois do post. Pela Metricool não dá. As 4 capas dos primeiros vídeos estão em `/mnt/project-files/capas-publicados`.
 
 ## Agendar (Metricool)
 - Marca `blogId` 9036034, fuso America/Sao_Paulo, rede `tiktok`.
@@ -98,6 +98,7 @@ Decisão dos donos em 23/12: **2 vídeos por dia no TikTok, 10h e 19h, a partir 
 | 07/01 | reserva1 | reserva2 | rotina |
 
 - Guardados: `desafio6` (rascunho em 16/01), `meta1` (rascunho em 31/01, só faz sentido com uma parte 2 às 19h), TikTok `natal` (rascunho, não ativar: é de Natal), `minimo1` e `minimo2` (só com o decreto de R$ 1.743 publicado; entram juntos no mesmo dia).
+- Situação em 23/12, 11h: de 23/12 a 30/12 19h está tudo agendado, menos `desafio3` (30/12 10h), que é rascunho. Os 20 lugares da Metricool estão cheios. De 30/12 10h em diante são rascunhos, ativados pela thread em 27/12 às 12h30 e 28/12 às 10h30. `limite`, `desafio7`, `reserva1` e `reserva2` ainda não existem na Metricool.
 - Rascunho na Metricool é reserva, não vaga: os pares do mesmo dia não podem ser separados.
 - Falas e desenhos das historinhas: `producao/rv/src/animado/historias.py` (quem fala: narrador, `porco` ou `boleto`); vilão em `Boleto.tsx`; finais em `videos/v2/`.
 - `public/painel.png` é a captura do planner com dados fictícios e números no formato brasileiro. A planilha continua fora deste repositório.
@@ -106,7 +107,7 @@ Decisão dos donos em 23/12: **2 vídeos por dia no TikTok, 10h e 19h, a partir 
 - **Versão 2 (23/12): os 31 vídeos ainda não publicados foram refeitos** com capa no primeiro quadro, abertura nova e uma piada do porquinho. Estão em `videos/v2/`; endereço para a Metricool: `https://raw.githubusercontent.com/plannerfinanceiro49-svg/planner-videos/4458d44c54896613fcefd47535b2f6155a7f3e1d/videos/v2/<Arquivo>.mp4`. Todos os posts de 23/12 a 02/01 já usam a versão 2 com `videoCoverMilliseconds: 300`. Não volte aos arquivos antigos de `videos/`.
 - **Vídeo novo da rotina diária segue o estilo da versão 2** e também vai com `videoCoverMilliseconds: 300`.
 - Em 10 posts de 28/12 a 01/01 a legenda também mudou para combinar com a piada. A legenda que vale é a da Metricool, não a de `agenda_semana.json`.
-- Capa em vídeo já publicado: o TikTok não deixa trocar; só apagando e postando de novo.
+- Capa em vídeo já publicado: veja a seção de estilo.
 - **Vídeos animados de 28/12 a 03/01 (21 vídeos, TikTok 10h, 13h e 19h): NÃO produza nem agende na rotina diária.** Quem cuida é a thread "Melhorar os vídeos com animações". Os 21 estão prontos em `videos/v2/Semana*.mp4`; legendas, datas e horas em `producao/rv/agenda_semana.json`.
   - **Limite de 20 posts da Metricool (situação em 23/12, 8h45): 20 agendados, 0 vagas.** Só conta post agendado; rascunho (`draft: true`) não conta. Cada post publicado abre uma vaga: 4 no dia 23/12 (10h, 12h, 13h e 19h) e 4 no dia 24/12.
   - As vagas da Metricool até 01/01 seguem a "Agenda" abaixo.
