@@ -48,9 +48,11 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
    - Instagram (Reels): IGRE01 data, 03 texto, 23 views, 11 alcance, 10 curtidas, 07 comentários, 12 salvos, 21 compartilhamentos, 27 retenção, 30 % que pulou em 3 s.
    - Compare as redes no resumo e diga qual vídeo foi campeão em cada uma.
 2. Tendências: Apify (gasto máximo de US$ 1 por semana do plano grátis de US$ 5) e Google Trends Brasil.
-3. Meta de crescimento (desde 22/12): **3 vídeos por dia no TikTok** (10h, 13h e 19h) e 1 Reel por dia no Instagram (12h, o melhor vídeo do dia anterior). Mantenha os próximos 3 dias cobertos, respeitando o limite de 20 posts da Metricool.
+3. Meta (decisão dos donos em 23/12, vale a partir de 24/12): **2 vídeos por dia no TikTok** (10h e 19h, se o "Estado atual" não disser outros horários) e 1 Reel por dia no Instagram (12h, o melhor vídeo do dia anterior). Mantenha os próximos 3 dias cobertos, respeitando o limite de 20 posts da Metricool.
+   Confira a agenda antes: some publicados, agendados, rascunhos e reservas. Dia com 2 vídeos no TikTok está completo; **não recoloque o terceiro**, mesmo que um horário pareça vazio.
+   Vídeos novos seguem o [plano de 30 dias](https://claude.ai/artifact/LBhcghtdqLKuePqkv6qLbL): historinhas do porquinho contra o boleto folgado, "Quem fica com mais?" e Desafio 52 (1 por semana), mais 1 vídeo por semana com o planner na tela e dados fictícios, dentro dos 2 do dia. Porquinho e um valor em reais no primeiro quadro; a lição vem depois da piada.
    Estratégia: o TikTok é onde está o público, mas a conta pessoal só libera link na bio com **1.000 seguidores**. Por isso a métrica nº 1 do TikTok é seguidor: use séries ("parte 1/2", Desafio 52 semana a semana), ganchos com número e a chamada "Segue pra não perder a parte 2". Ao bater 1.000, os donos põem na bio o link da Kiwify com `?src=tiktok` e a chamada vira "link na bio".
-   Antes era: 1 vídeo por dia. Mistura de cada 5: 2 de dor, 2 de meta, 1 de prova (a planilha na tela). Gancho com número nos 2 primeiros segundos, 25 a 45 s.
+   Gancho com número nos 2 primeiros segundos, 25 a 45 s.
    Comentários: leia os das últimas 48 h com a Apify (`apidojo/tiktok-comments-scraper`, até 300 por dia) e liste o que precisa de resposta humana. A resposta automática do link fica no Instagram (veja abaixo).
    Tendências (Apify + Google Trends) só aos domingos. Gasto da Apify: pare de coletar comentários acima de US$ 4 no mês.
 4. Produza, confira, faça commit em `videos/`, dê push na `main` e agende.
@@ -111,7 +113,7 @@ Decisão dos donos em 23/12: **2 vídeos por dia no TikTok, 10h e 19h, a partir 
   - Agendados (animados): 28/12 e 29/12, 10h, 13h e 19h (6 vídeos).
   - Prontos na Metricool como **rascunho**, na data certa (9): 30/12 `desafio3`, `quinze`, `assinaturas`; 31/12 `desafio4`, `meta1`, `meta2`; 01/01 `desafio5` (10h), `janeiro3` (13h); 02/01 `desafio6` (10h). **Não apague nem recrie.** Para agendar: `updateScheduledPost` com `draft: false` e o resto igual.
   - Ainda fora da Metricool (4): `limite` (01/01 19h), `reserva1` (02/01 13h), `reserva2` (02/01 19h), `desafio7` (03/01 10h).
-  - A thread dos vídeos animados reativa os rascunhos em 27/12 às 12h30 e termina em 28/12 às 10h30. **Segurança:** se na rotina de 28/12 ou 29/12 algum desses ainda estiver como rascunho, a rotina passa para `draft: false`, começando pela data mais próxima.
+  - A thread dos vídeos animados reativa os rascunhos em 27/12 às 12h30 e termina em 28/12 às 10h30. **Segurança:** se na rotina de 28/12 ou 29/12 algum desses ainda estiver como rascunho, a rotina passa para `draft: false`, começando pela data mais próxima e **sem passar de 2 vídeos por dia no TikTok**.
   - `minimo1` e `minimo2` (03/01 13h e 19h) só depois do decreto do salário mínimo de R$ 1.743 no Diário Oficial. Se o valor mudar, refaça os dois.
 - Como fazer um vídeo animado novo (`producao/rv`): 1) texto em `src/animado/semana.py`; 2) desenho das cenas em `src/animado/storyboards.py`; 3) `python folha.py <chave> --mock` para ver as cenas antes da voz; 4) `python voz_semana.py <chave>` (cerca de 1 min por frase); 5) `python animar.py <chave>`; 6) `./render_animado.sh pasta:<chave> saida.mp4`; 7) ouça de novo com Whisper e confira os quadros.
 - Contas: TikTok pessoal (a conta comercial exige CNPJ; sem link na bio até 1.000 seguidores) e Instagram profissional @plannerfinanceiro27 (bio com link da Kiwify e resposta automática da Meta para PLANNER/LINK).
