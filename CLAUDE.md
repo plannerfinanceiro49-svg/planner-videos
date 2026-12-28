@@ -43,6 +43,7 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - **Limite do plano grátis da Metricool: 20 posts PUBLICADOS por mês do calendário, somando TikTok e Instagram** (não é "20 agendados ao mesmo tempo", como estava anotado). Dá para agendar mais, mas do 21º em diante cada post falha com `You have reached your Metricool account limit`. A conta zera no dia 1º. Fonte: https://help.metricool.com/en/article/main-differences-between-free-and-paid-plans-bl0v9/. Na rotina, confira sempre se o `status` dos posts do dia é `PUBLISHED`; `ERROR` precisa ir para o resumo.
 
 ## Rotina diária (20h34, horário de São Paulo)
+**Desde 28/12 os passos de produzir e agendar (3 e 4) são do "Ciclo semanal", abaixo. Não os faça aqui.**
 1. Números das DUAS redes: `getAnalyticsDataByMetrics`.
    - TikTok: TKEV07 seguidores, TKEV12 views, TKEV09 visitas ao perfil; por vídeo TKPO02, 05, 07, 08, 09, 10, 13, 23.
    - Instagram (Reels): IGRE01 data, 03 texto, 23 views, 11 alcance, 10 curtidas, 07 comentários, 12 salvos, 21 compartilhamentos, 27 retenção, 30 % que pulou em 3 s.
@@ -74,6 +75,16 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - Nada de depoimento inventado, resultado prometido ou número sem fonte. Exemplos aparecem marcados como exemplo.
 - Tráfego pago só quando um vídeo orgânico passar de 10 mil views e as vendas já pagarem o teste; custo máximo de R$ 11 por venda (sobra por venda: R$ 11,07).
 - Não publique dados pessoais dos donos em vídeos, legendas, commits ou páginas.
+
+## Ciclo semanal desde 28/12/2026 (pedido do dono; vale sobre a "Rotina diária", a "Agenda" e o "Estado atual")
+Quem cuida é a thread "Automatizar agendamento semanal dos vídeos".
+- **Sábado, 8h17:** busca as principais notícias da semana sobre o dinheiro do brasileiro (imposto de renda, impostos novos, salário mínimo, INSS, juros, contas) e produz o que falta para a semana seguinte: 14 TikToks (10h e 19h), 3 a 5 sobre as notícias, e 7 Reels (12h). Cada fato com fonte oficial ou dois veículos confiáveis; projeto de lei não é lei; sem posição política.
+- **Domingo, 17h43:** agenda de segunda até o domingo seguinte. Metricool primeiro, até os 20 posts publicados no mês (TikTok e Reels somados). O que passar disso no TikTok vai pelo TikTok Studio, no Chrome do DESKTOP-3TB1UP1.
+- **A rotina diária (20h34) não produz, não agenda e não ativa rascunho.** Ela só mede os números, confere se os posts do dia saíram (Metricool e perfil do TikTok), lista comentários e avisa se falta post no dia seguinte. A pesquisa de tendências do domingo continua e serve de base para o sábado.
+- **Navegador:** o dono autorizou em 28/12 o uso recorrente do Chrome dele só para agendar estes vídeos no TikTok Studio. Continua proibido: ferramenta de terceiros que entra na conta, curtir, comentar, seguir ou responder por robô. Captcha, verificação, aviso ou termo novo: parar e avisar, nunca contornar. O TikTok pode restringir contas por automação; este uso não é isento de risco.
+- O TikTok Studio agenda até 30 dias à frente, e a legenda agendada não pode ser editada (só apagar e reenviar). Fonte: https://buffer.com/resources/how-to-schedule-tiktok-posts/
+- Isenção de IR até R$ 5 mil (Lei 15.270/2025) não dispensa automaticamente a declaração. Os limites de 2027 ainda não tinham saído em 28/12: confira na Receita.
+- **Já agendado na Metricool, 1º a 3/01 (9 dos 20 posts de janeiro):** TikTok conforme a tabela da Agenda (`desafio5`, `boleto5`, `janeiro3`, `limite`, `janeiro`, `ipva2`); Reels às 12h: 1º `desafio`, 2 `boleto1`, 3 `boleto2`. Não recrie. O primeiro ciclo completo é o de 2 e 3/01, para 4 a 10/01.
 
 ## Agenda a partir de 24/12 (vale sobre qualquer data ou horário do "Estado atual" abaixo)
 Decisão dos donos em 23/12: **2 vídeos por dia no TikTok, 10h e 19h, a partir de 24/12**, e historinhas do porquinho contra o Boleto. Quem produz e agenda tudo desta tabela é a thread "Melhorar os vídeos com animações"; a rotina diária não preenche, não ativa rascunho e não troca nada até 05/01, e só avisa se um horário da tabela estiver sem post na véspera.
