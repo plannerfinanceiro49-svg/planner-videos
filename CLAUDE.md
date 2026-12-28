@@ -26,7 +26,7 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 5. Renderize: `npx remotion render src/index.ts <Id> ../../videos/<Id>.mp4 --codec=h264 --crf=20 --concurrency=4` (com `--browser-executable=/opt/pw-browsers/chromium` se existir).
 6. Olhe quadros do vídeo (ffmpeg) antes de publicar: texto cortado, palavras grudadas, números errados.
 
-## Estilo dos vídeos (versão 2, desde 23/12: pedido dos donos por mais humor, capa e retenção)
+## Estilo dos vídeos (versão 2, substituída pela versão 3 nos vídeos novos; desde 23/12: pedido dos donos por mais humor, capa e retenção)
 - **Motivo:** nos 4 primeiros vídeos do TikTok a maioria saiu no primeiro segundo (tempo médio de 2,4 s a 5,4 s). O quadro 0 nascia quase vazio e virava uma capa em branco.
 - **Capa = primeiro quadro.** Todo vídeo novo precisa de uma `capa(...)` em `producao/rv/src/animado/versao2.py`: 2 ou 3 linhas curtas (3 a 7 palavras), valor em reais ou número, a linha com `*` sai em amarelo, porquinho com emoção forte. Tudo entre y=250 e y=1670 (a grade do perfil corta em 3:4).
 - **Uma piada do porquinho por vídeo**, no segundo terço: `piada(fala, fundo, itens...)`. Ele fala em 1ª pessoa, com voz mais aguda (automático), até 12 palavras; a cena seguinte responde com a informação séria. Humor leve: nada sobre corpo, religião, política ou sobre quem está endividado.
@@ -35,6 +35,32 @@ Rede: precisa de huggingface.co, us.aws.cdn.hf.co, download.pytorch.org e downlo
 - Vídeo pronto sem capa: `./capa_em.sh <chave em SOLTAS> <video> <saida>` troca só a abertura.
 - Os finais ficam em `videos/v2/`. Ao agendar, use `videoCoverMilliseconds: 300` (TikTok pessoal não aceita imagem de capa pela Metricool, só um quadro do vídeo; o quadro 0,3 s é a capa). O link raw com o hash do commit evita a versão antiga em cache.
 - Capa de vídeo já publicado no TikTok: segundo guias de 2026, dá para trocar pelo aplicativo do celular, uma vez por dia e até 7 dias depois do post. Pela Metricool não dá. As 4 capas dos primeiros vídeos estão em `/mnt/project-files/capas-publicados`.
+
+## Versão 3: regras de criação desde 28/12 (vale sobre a "versão 2" e sobre a meta 3 da rotina, onde houver conflito)
+O dono aprovou em 28/12 as mudanças que duas análises sustentam: a de alcance (https://claude.ai/artifact/NHjV8KzGM8uD4UV2ky5Gb5) e a dos 7 perfis de vídeo com IA (https://claude.ai/artifact/HwSDht8eyy3zeYaXHLZVQH). Vale para **todo vídeo novo**, a partir da produção de sábado, 2/01. **Não troque nem cancele o que já está agendado até 3/01.**
+
+**O problema:** tempo médio de 4,9 s, 30% passam de 3 s e 3,2% vão até o fim (13 vídeos). O cartaz da versão 2 some entre 1,1 e 1,4 s e aparece outro cenário: quem parou no título perde o fio. Nos 7 campeões analisados, o primeiro quadro já é a história e o cenário continua.
+
+1. **Sem cartaz de capa.** O quadro 0 é a cena da história, com os personagens e o conflito já em quadro. O título (2 linhas, a de `*` em amarelo) fica preso no alto, sobre a cena, até cerca de 4 s.
+2. **Conflito no primeiro segundo.** Alguém já está cobrando, oferecendo ou reclamando. Nada de "Oi", contexto ou "neste vídeo".
+3. **15 a 20 s**, cerca de 45 a 50 palavras faladas, 6 ou 7 cenas. Substitui "20 a 30 s" e "25 a 45 s".
+4. **Sem "Episódio", "Parte 1" ou "Parte 2" na abertura.** Cada vídeo se entende sozinho; a continuação é prometida só no fim.
+5. **História que piora a cada frase:** uma situação só, o defeito fixo do porquinho (ele se empolga e tira a conclusão errada) e uma virada. A lição vem depois da virada, em uma frase.
+6. **Mesma sala enquanto a situação é a mesma**, com objetos se acumulando. Use `S(...)` (corte seco) em vez de `C(...)` nessas cenas.
+7. **Pedido para seguir entre 8 e 10 s, só na tela** (`*SEGUE()`): placa muda com um motivo, enquanto a história continua. A fala não para para pedir. No TikTok, peça uma coisa só: seguir. Não use "O link está no meu Instagram" no fim dos vídeos novos do TikTok; no Reel, "Manda PLANNER no direct" vai na legenda.
+8. **Bordão do Boleto no fim:** "Com toda a calma." É nosso; não copie bordão, personagem nem arte dos perfis analisados.
+9. **Listas:** prometa o item mais forte logo no começo. Nunca "o final vai te surpreender".
+10. **Planner na tela:** no fim, por 6 a 8 s, como solução do problema mostrado (só no vídeo semanal do planner, que pode passar de 20 s).
+11. **Varie:** mais de dois formatos por semana. Porquinho x Boleto e pergunta prática rápida continuam como base.
+12. Números de exemplo continuam marcados como exemplo, e fato continua com fonte.
+
+**Metas:** 45% passam de 3 s, 8 s de tempo médio, 8% até o fim, 5 seguidores por mil views. Compare depois de 48 h. A Metricool não entrega retenção de conta pessoal: peça ao dono os números do aplicativo (vídeo, Mais dados).
+
+**Como fazer:** em `producao/rv/src/animado/historias.py`, use `titulo=[linha, "*linha"], ate=4` **no lugar de** `selo` e `capa` (modelo: `boleto6`). O resto do caminho é igual; `folha.py <chave> --mock --capas` mostra o quadro 0,3 s, que é a capa (`videoCoverMilliseconds: 300`). Vídeos com `capa` continuam funcionando como antes.
+
+**Testes, um por vez:** 1) abertura sem cartaz (`boleto6`); 2) situação que piora; 3) lista por estado (IPVA, com fonte oficial de cada estado); 4) montagem sem narração.
+
+**Vídeo de teste pronto:** `boleto6`, em `videos/v2/HistoriaBoleto6.mp4` (19,2 s; título até 4 s, placa de seguir aos 10 s). **Ainda não agendado.** Vaga reservada: TikTok, 06/01, 19h, no ciclo de 4 a 10/01. Legenda sugerida: "Limite novo não é salário novo. Você já recebeu uma oferta dessas? #cartaodecredito #educacaofinanceira #boleto". Se for pelo navegador, faça uma cópia abaixo de 10 MB. Fonte de "dá para recusar": aumento de limite exige a aprovação do titular (Resolução BCB 96/2021, art. 10; https://www.normasbrasil.com.br/norma/resolucao-96-2021_414651.html). Os valores do vídeo são de exemplo.
 
 ## Agendar (Metricool)
 - Marca `blogId` 9036034, fuso America/Sao_Paulo, rede `tiktok`.
@@ -116,7 +142,7 @@ Decisão dos donos em 23/12: **2 vídeos por dia no TikTok, 10h e 19h, a partir 
 | 03/01 | janeiro (diz "às 19h") | ipva2 (diz "amanhã, dívida de cartão") | rotina |
 | 04/01 | teto (diz "hoje às 19h") | perguntas | rotina |
 | 05/01 | quinze (diz "às 19h") | assinaturas | rotina |
-| 06/01 | desafio7 (só vale até 07/01) | livre: historinha nova | rotina |
+| 06/01 | desafio7 (só vale até 07/01) | boleto6 (teste da versão 3, sem cartaz) | rotina |
 | 07/01 | reserva1 | reserva2 | rotina |
 
 - Guardados: `desafio6` (rascunho em 16/01), `meta1` (rascunho em 31/01, só faz sentido com uma parte 2 às 19h), TikTok `natal` (rascunho, não ativar: é de Natal), `minimo1` e `minimo2` (**liberados em 27/12**: o decreto de R$ 1.743 saiu em edição extra do Diário Oficial em 23/12, valor conferido em O Povo e Agência Brasil; entram juntos no mesmo dia, de 1º/01 em diante, porque o texto diz que o valor já vale; falta escolher a data, sem mexer na tabela).
