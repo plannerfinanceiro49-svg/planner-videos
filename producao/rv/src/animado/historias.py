@@ -119,7 +119,7 @@ H["planner1"] = dict(selo="POR DENTRO DO PLANNER", capa=capa2("CADÊ MEU", "*DIN
  ("boleto", "Aceito desculpas. / Em dinheiro!",
   C(ROXO, [P1(-1, "cintura", "cansado")], B(-1, "riso", "pede", k=1.15))),
  ("", "Quer a planilha? / Está no meu Instagram. / Manda PLANNER lá.",
-  C(VERDE, [P1(-1, "festa")], B(-1, "riso", "tchau"), I("cartaz", 1, 540, 560, "cai", t="@plannerfinanceiro27", s=66), I("comentario", 2, 540, 800, t="PLANNER"))),
+  C(VERDE, [P1(-1, "festa")], B(-1, "riso", "tchau"), I("cartaz", 1, 540, 560, "cai", t="@porquinhonoazul", s=66), I("comentario", 2, 540, 800, t="PLANNER"))),
  ])
 H["boleto5"] = dict(selo="PORQUINHO X BOLETO · EP. 5", capa=capa2("ANO NOVO,", "*BOLETO NOVO!", fundo="roxo", t="2027"), cenas=[
  ("boleto", "Feliz ano novo! / Adivinha / quem chegou primeiro!",
