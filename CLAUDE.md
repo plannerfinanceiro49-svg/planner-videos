@@ -110,7 +110,18 @@ Decisão dos donos em 23/12: **2 vídeos por dia no TikTok, 10h e 19h, a partir 
 - Saída proposta aos donos em 26/12: publicar ou agendar à mão, pelo TikTok Studio e pelo Instagram, com o guia "Publicar à mão até 31/12" (vídeos e legendas prontos). Os posts da Metricool não foram apagados nem movidos. Se os donos passarem para um plano pago, os pendentes podem voltar a sair sozinhos: confira para não duplicar com o que foi postado à mão.
 - **Janeiro no plano grátis:** 20 posts para o mês inteiro. A meta de 2 TikToks e 1 Reel por dia gasta isso em cerca de 7 dias. Falta a decisão dos donos: plano pago, agendamento nos próprios aplicativos ou menos posts pela Metricool.
 - Todo dia, até a decisão sobre janeiro: veja no perfil (Apify) o que os donos postaram à mão e não conte post com `ERROR` como publicado. Em 27/12, às 20h35, nada tinha sido postado à mão nas duas redes.
-- Em 27/12 o dono pediu para o Claude agendar no TikTok Studio pelo navegador do computador; depende de ele abrir o aplicativo do Claude, aprovar o acesso e entrar na conta. Quem cuida é a conversa da rotina de 26/12.
+- **Agendado direto no TikTok Studio em 28/12, 9h10 (8 vídeos, conferidos na lista de Publicações). Não recoloque nem poste de novo.** Vale sobre a tabela da "Agenda" e sobre as datas do guia "Publicar à mão".
+
+  | Dia | 10h | 19h |
+  |---|---|---|
+  | 28/12 | desafio1 | boleto2 |
+  | 29/12 | desafio2 | boleto3 |
+  | 30/12 | desafio3 | boleto4 |
+  | 31/12 | desafio4 | meta2 |
+
+  - Os posts destes dias na Metricool continuam lá e devem falhar pelo limite: não os ative nem reagende. Ficaram para janeiro `planner1` e `maisum`. `desafio` não foi usado porque termina com "link na bio". Os Reels do Instagram não foram agendados.
+  - Como foi feito: sessão de Remote Control no DESKTOP-3TB1UP1 (esse computador não aceita a conexão comum do aplicativo, por falta de chip de segurança) com a extensão Claude no Chrome. O envio automático aceita até 10 MB por arquivo: use cópias de 9,2 MB (x264 em duas passagens).
+  - O dono autorizou o navegador só para estes 8 vídeos. Para novos agendamentos, peça autorização de novo e pare se o TikTok mostrar aviso.
 
 ## Estado atual (27/12/2026, 20h50)
 - **Versão 2 (23/12): os 31 vídeos ainda não publicados foram refeitos** com capa no primeiro quadro, abertura nova e uma piada do porquinho. Estão em `videos/v2/`; endereço para a Metricool: `https://raw.githubusercontent.com/plannerfinanceiro49-svg/planner-videos/4458d44c54896613fcefd47535b2f6155a7f3e1d/videos/v2/<Arquivo>.mp4`. Todos os posts de 23/12 a 02/01 já usam a versão 2 com `videoCoverMilliseconds: 300`. Não volte aos arquivos antigos de `videos/`.
