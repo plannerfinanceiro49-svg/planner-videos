@@ -8,7 +8,7 @@ import { EL } from "./elementos";
 /** Cena montada por dados (veja storyboards.py). `em`: trecho da fala em que algo acontece; a parte decimal soma até 1 s. */
 export type Item = { e: string; em: number; ate?: number; x: number; y: number; k?: number; r?: number; a?: string; atras?: boolean; p?: any };
 export type Pose = { em: number; pose?: string; humor?: Humor; x?: number; y?: number; k?: number };
-export type CenaDados = { fundo: [string, ...any[]]; porco?: Pose[]; itens: Item[]; voz?: string };
+export type CenaDados = { fundo: [string, ...any[]]; porco?: Pose[]; itens: Item[]; voz?: string; /** corte seco: mesma sala da cena anterior, sem a passagem em círculo */ seco?: boolean };
 const L = { stroke: K, strokeWidth: 9, strokeLinejoin: "round" as const };
 const Predios = ({ y, c, jan, s = 1 }: any) => <g>{[260, 420, 330, 520, 300, 460, 380, 240, 480].map((h, i) => <g key={i}><rect x={-160 + i * 150} y={y - h * s} width={134} height={h * s + 9} rx={8} fill={c} />{jan && Array.from({ length: Math.floor((h * s) / 80) }).map((_, j) => [22, 78].map((w) => <rect key={w + "" + j} x={-160 + i * 150 + w} y={y - h * s + 28 + j * 76} width={34} height={42} rx={5} fill={jan} opacity={(i + j + w) % 3 ? 0.9 : 0.25} />))}</g>)}</g>;
 const Nuv = ({ x, y, s = 1 }: any) => <path transform={`translate(${x} ${y}) scale(${s})`} d="M-120 0 q-50 0 -44 -44 q8 -38 52 -32 q14 -56 74 -46 q42 8 50 44 q58 -16 72 30 q8 46 -44 48z" fill="#fff" opacity={0.92} />;

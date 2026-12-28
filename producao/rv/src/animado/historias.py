@@ -137,8 +137,31 @@ H["boleto5"] = dict(selo="PORQUINHO X BOLETO · EP. 5", capa=capa2("ANO NOVO,", 
  ("boleto", "Sem susto não tem graça! / Eu me vingo / no Carnaval. / Me segue!",
   C(VERDE, [P1(-1, "festa")], B(-1, "bravo", "aponta"), I("cartaz", 1, 540, 770, t="Quem, quando, quanto", s=62, c="amarelo", r=-3), I("seguir", 3, 540, 540))),
  ])
+# ---------- versão 3 (28/12): sem cartaz de capa. A história começa no quadro 0 e o título fica preso no alto até `ate` segundos.
+# `seco`: a cena continua na mesma sala, então troca em corte seco. O pedido para seguir é uma placa muda, por volta de 8 a 10 s.
+def S(*a): return {**C(*a), "seco": True}
+SEGUE = lambda em=0, ate=None, t="Tem boleto novo toda semana": [I("seguir", em, 540, 330, k=.8, ate=ate), I("cartaz", em, 540, 465, ate=ate, t=t, s=44, c="amarelo")]
+H["boleto6"] = dict(titulo=["LIMITE DE R$ 5 MIL", "*É AUMENTO?"], ate=4, cenas=[
+ ("boleto", "Porquinho, / seu limite vai subir / para R$ 5.000!=para cinco mil reais! / Aceita?",
+  C(SALA, [P1(-1, "festa", "susto", k=1.12)], B(-1, "riso", "pede", k=1.22, x=800), I("presente", -1, 535, 1385, "fixo", k=1.05), I("eti", 2, 540, 695, "carimbo", nome="Limite (exemplo)", v="R$ 5.000", c="azul", k=.95))),
+ ("porco", "Aceito! / Ganhei aumento!",
+  S(SALA, [P1(-1, "festa", k=1.12)], B(-1, "riso", "boca", k=1.22, x=800), I("confete", 0, 400, 900, "fixo"))),
+ ("", "Comprou sofá, / televisão / e até uma coroa.",
+  S(SALA, [P(-1, "festa", x=540, k=.9)], I("sofa", 0, 250, 1290, "cai", k=1.05, atras=True), I("televisao", 1, 840, 1290, "cai", k=1.05, atras=True), I("coroa", 2, 540, 985, "cai", k=1.1))),
+ ("boleto", "Que elegante! / Olha a fatura.",
+  S(SALA, [P1(-1, "neutro", k=1.12), P(1, "treme", "susto")], I("coroa", -1, 275, 935, "fixo", k=1.15), B(-1, "riso", "cintura", k=1.22, x=800, hs=[[1, "riso", "pede"]]), I("eti", 1, 540, 640, "carimbo", nome="Fatura (exemplo)", v="R$ 5.000", k=1.1))),
+ ("porco", "Fatura? / Não era presente?",
+  S(SALA, [P1(-1, "treme", "susto", k=1.12)], B(-1, "folgado", "cintura", k=1.22, x=800), I("coroa", -1, 275, 935, "fixo", k=1.15), I("eti", -1, 735, 675, "fixo", nome="Fatura (exemplo)", v="R$ 5.000", k=.9), *SEGUE())),
+ ("", "Limite não é salário. / É dinheiro emprestado, / e dá para recusar.",
+  C(MENTA, [P1(-1, "pensa", "pensando"), P(2, "aponta")], I("cartaz", 0, 540, 400, "cai", t="Salário: R$ 2.500", sub="exemplo", s=72, c="verde", ct="branco"), I("cartaz", 1, 540, 630, "cai", t="Fatura: R$ 5.000", s=72, c="vermelho", ct="branco"), I("celular", 2, 760, 1100, "sobe", k=.78, t="Novo limite", l=[["Subir para"], ["R$ 5.000?"]], em=[-1, -1], b="Recusar", b2="Recusado"))),
+ ("boleto", "Mês que vem eu volto. / Com toda a calma.",
+  C(SALA, [P1(-1, "cintura", "bravo")], B(-1, "folgado", "cintura", hs=[[1, "riso", "tchau"]], acc="mala"), I("calendario", 0, 540, 560, "cai", m="DIA", d="5", sub="de novo", sd=120, k=.95))),
+ ])
+TITULOS = {k: {"l": v["titulo"], "ate": v["ate"]} for k, v in H.items() if "titulo" in v}
 for k, v in H.items():
-    SEMANA[k] = "\n".join(t for _, t, _ in v["cenas"]); SELOS[k] = v["selo"]; CAPAS[k] = v["capa"]; BOARDS[k] = []
+    SEMANA[k] = "\n".join(t for _, t, _ in v["cenas"]); BOARDS[k] = []
+    if "selo" in v: SELOS[k] = v["selo"]
+    if "capa" in v: CAPAS[k] = v["capa"]
     for quem, _, b in v["cenas"]:
         if quem: b["voz"] = quem
         BOARDS[k].append(b)

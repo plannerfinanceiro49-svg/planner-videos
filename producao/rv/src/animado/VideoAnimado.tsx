@@ -5,17 +5,18 @@ import { COR, FONTE, K, ip } from "./base";
 import { CENAS } from "./cenas";
 import { CenaDados, Palco } from "./Palco";
 import { Capa, CapaDados, fimDaCapa } from "./Capa";
+import { Titulo, TituloDados } from "./Titulo";
 
 type Trecho = { t: string; s: number; e: number; w: [number, number][] };
 type Cena = { kind: string; startMs: number; endMs: number; soma?: number; trechos: Trecho[]; dados?: CenaDados };
-export type DadosAnimado = { durationMs: number; cenas: Cena[]; selo?: string; capa?: CapaDados };
+export type DadosAnimado = { durationMs: number; cenas: Cena[]; selo?: string; capa?: CapaDados; titulo?: TituloDados };
 const FPS = 30, q = (ms: number) => Math.round((ms / 1000) * FPS);
 const TROCA = 8;
 const inicio = (cs: Cena[], i: number) => (i === 0 ? 0 : q(cs[i].startMs) - 5);
 
 const Quadro: React.FC<{ cena: Cena; ini: number; dur: number; primeira: boolean; zero?: number }> = ({ cena, ini, dur, primeira, zero }) => {
   const f = useCurrentFrame(); const C = CENAS[cena.kind]; const c = cena.trechos.map((t) => q(t.s) - ini);
-  const r = primeira ? 1300 : ip(f, 0, TROCA, 0, 1250);
+  const r = primeira || cena.dados?.seco ? 1300 : ip(f, 0, TROCA, 0, 1250);
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
@@ -84,6 +85,7 @@ export const VideoAnimado: React.FC<{ data: DadosAnimado; pasta: string; mudo?: 
       <Legenda cenas={cs} zero={zero} />
       {data.selo && <Selo t={data.selo} />}
       {data.capa && <Capa d={data.capa} dur={zero} selo={data.selo} />}
+      {data.titulo && <Titulo d={data.titulo} />}
       {!mudo && <Audio src={staticFile(`${pasta}/voz_animada.wav`)} />}
       {!mudo && <Audio src={staticFile(`${pasta}/trilha.wav`)} />}
     </AbsoluteFill>

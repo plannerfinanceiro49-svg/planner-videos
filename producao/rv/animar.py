@@ -8,6 +8,7 @@ from roteiros import ANIMADOS, PAUSAS
 from semana import SEMANA, cenas as falas
 from storyboards import BOARDS, SELOS
 from versao2 import CAPAS
+from historias import TITULOS
 from num2words import num2words
 SR = 44100
 
@@ -76,7 +77,7 @@ def alinhar(chave):
         cenas.append(c)
     if chave in BOARDS:
         for c, b in zip(cenas, BOARDS[chave]): c["dados"] = b
-    return {"durationMs": voz["durationMs"] + 900, "cenas": cenas, **({"selo": SELOS[chave]} if chave in SELOS else {}), **({"capa": CAPAS[chave]} if chave in CAPAS else {})}
+    return {"durationMs": voz["durationMs"] + 900, "cenas": cenas, **({"selo": SELOS[chave]} if chave in SELOS else {}), **({"capa": CAPAS[chave]} if chave in CAPAS else {}), **({"titulo": TITULOS[chave]} if chave in TITULOS else {})}
 
 # ---------- sons ----------
 rng = np.random.default_rng(7)
@@ -113,6 +114,7 @@ def sons_palco(dados, por):
     Q = 1000/30; zero = 0
     if "capa" in dados:  # pancada no primeiro quadro e passagem da capa para a cena (mesma conta de fimDaCapa em Capa.tsx)
         zero = min(51, max(34, round(dados["cenas"][0]["trechos"][1]["s"]/Q)))*Q; por(baque(), 0, .8); por(caixa(), 60, .3); por(vento(), zero - 8*Q, .6); zero -= 8*Q
+    elif "titulo" in dados: por(baque(), 0, .7)  # versão 3: sem capa, a cena já começa em andamento
     for x in dados["cenas"]:
         if x["dados"].get("voz"): por(mola_(), x["startMs"] - 5*Q, .45)
         t0 = x["startMs"] - 5*Q if x is not dados["cenas"][0] else 0; tr = x["trechos"]; usados = []
@@ -137,7 +139,7 @@ def trilha(dados, dest):
     def por(x, ms, v, b=None):
         b = fx if b is None else b; i = max(0, int(ms/1000*SR)); x = x[:max(0, n-i)]; b[i:i+x.size] += x*v
     Q = 1000/30
-    for x in dados["cenas"][1:]: por(vento(), x["startMs"] - 5*Q, .5)
+    for x in dados["cenas"][1:]: por(vento(), x["startMs"] - 5*Q, .5) if not x.get("dados", {}).get("seco") else None
     (sons_palco if "dados" in dados["cenas"][0] else sons_janeiro)(dados, por)
     # trilha: acordes em pizzicato, 112 bpm, sai de leve na cena do total
     b = 60/112; nota = lambda k: 261.63*2**(k/12); acordes = [(0,4,7),(9,12,16),(5,9,12),(7,11,14)]; mel = [12,None,16,14,None,12,9,None]
