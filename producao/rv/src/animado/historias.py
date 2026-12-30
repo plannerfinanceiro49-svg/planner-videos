@@ -157,6 +157,22 @@ H["boleto6"] = dict(titulo=["LIMITE DE R$ 5 MIL", "*É AUMENTO?"], ate=4, cenas=
  ("boleto", "Mês que vem eu volto. / Com toda a calma.",
   C(SALA, [P1(-1, "cintura", "bravo")], B(-1, "folgado", "cintura", hs=[[1, "riso", "tchau"]], acc="mala"), I("calendario", 0, 540, 560, "cai", m="DIA", d="5", sub="de novo", sd=120, k=.95))),
  ])
+H["planner2"] = dict(titulo=["R$ 372 PARA O MÊS", "*SUMIU NO DIA 1!"], ate=4, cenas=[
+ ("boleto", "Porquinho, / você gastou tudo / no dia primeiro?",
+  C(SALA, [P1(-1, "festa", "susto", k=1.12)], B(-1, "susto", "cintura", k=1.22, x=800), I("calendario", -1, 540, 770, "fixo", m="JANEIRO", d="1", k=.8))),
+ ("porco", "Sobraram R$ 372!=Sobraram trezentos e setenta e dois reais! / Eu comemorei!",
+  S(SALA, [P1(-1, "festa", k=1.12)], B(-1, "folgado", "cintura", k=1.22, x=800), I("eti", 0, 540, 685, "carimbo", nome="Sobrou (exemplo)", v="R$ 372", c="verde", k=1), I("confete", 1, 400, 900, "fixo"))),
+ ("", "Pediu lanche, / comprou presente / e pagou para a rua toda.",
+  S(SALA, [P(-1, "festa", x=540, k=.9)], I("lanche", 0, 215, 1385, "cai", k=1.15), I("presente", 1, 865, 1385, "cai", k=1.15), I("sacola", 2, 215, 1120, "cai", t="FESTA", k=.85), I("sacola", 2.2, 865, 1090, "cai", t="FESTA", c="azul", k=.85))),
+ ("boleto", "Que festa linda! / E amanhã, / o que você vai comer?",
+  S(SALA, [P1(-1, "festa", k=1.12), P(1, "treme", "susto")], B(-1, "riso", "cintura", k=1.22, x=800, hs=[[1, "riso", "pede"]]), I("eti", 1, 540, 695, "carimbo", nome="Restou", v="R$ 0", k=1.05), *SEGUE())),
+ ("porco", "Amanhã? / O mês / não acabou?",
+  S(SALA, [P1(-1, "treme", "susto", k=1.12)], B(-1, "riso", "boca", k=1.22, x=800), I("calendario", 1, 540, 745, "cai", m="JANEIRO", d="2", k=.72))),
+ ("", "Faltavam trinta dias. / O planner pega / o que sobrou / e mostra quanto dá / para gastar por dia: / R$ 12.=doze reais.",
+  C(AZUL, [P1(-1, "pensa", "pensando", x=230, k=.62), P(5, "aponta")], I("tela", -1, 540, 745, "fixo", v=[[-1, 0, 150, 1130], [1, 740, 150, 777], [3, 1050, 160, 467]], m=[[2, 764, 224, 355, 118], [4, 1134, 224, 355, 118]], **T))),
+ ("boleto", "Doze por dia? / Então ele chega / ao fim do mês. / Eu espero. / Com toda a calma.",
+  C(SALA, [P1(-1, "festa", k=1.05)], B(-1, "susto", "cintura", k=1.15, x=800, hs=[[1, "bravo", "cintura"], [3, "folgado", "tchau"]]), I("cartaz", 0, 540, 560, "cai", t="R$ 372 ÷ 31 dias", sub="exemplo", s=76, c="amarelo", r=-3))),
+ ])
 TITULOS = {k: {"l": v["titulo"], "ate": v["ate"]} for k, v in H.items() if "titulo" in v}
 for k, v in H.items():
     SEMANA[k] = "\n".join(t for _, t, _ in v["cenas"]); BOARDS[k] = []

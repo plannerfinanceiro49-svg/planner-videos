@@ -62,6 +62,8 @@ O dono aprovou em 28/12 as mudanças que duas análises sustentam: a de alcance 
 
 **Vídeo de teste pronto:** `boleto6`, em `videos/v2/HistoriaBoleto6.mp4` (19,2 s; título até 4 s, placa de seguir aos 10 s). **Ainda não agendado.** Vaga reservada: TikTok, 06/01, 19h, no ciclo de 4 a 10/01. Legenda sugerida: "Limite novo não é salário novo. Você já recebeu uma oferta dessas? #cartaodecredito #educacaofinanceira #boleto". Se for pelo navegador, faça uma cópia abaixo de 10 MB. Fonte de "dá para recusar": aumento de limite exige a aprovação do titular (Resolução BCB 96/2021, art. 10; https://www.normasbrasil.com.br/norma/resolucao-96-2021_414651.html). Os valores do vídeo são de exemplo.
 
+**Vídeo semanal do planner para 4 a 10/01, pronto em 30/12:** `planner2`, em `videos/v2/PorDentroDoPlanner2.mp4` (24 s, versão 3; cópia abaixo de 10 MB em `videos/v2/leve/`). **Ainda não agendado**; a data fica com o ciclo semanal. Legendas do TikTok e do Reel em `producao/rv/agenda_semana.json`. Os R$ 372,28, 31 dias e R$ 12,01 são os dados fictícios de `painel.png`. Não use no mesmo dia do `planner1`.
+
 ## Agendar (Metricool)
 - Marca `blogId` 9036034, fuso America/Sao_Paulo, rede `tiktok`.
 - Sempre: `privacyOption` PUBLIC_TO_EVERYONE, **`isAigc: true`** (voz de IA; regra do TikTok, os donos aceitaram) e **`commercialContentOwnBrand: true`** (vende produto próprio). `title` é obrigatório.
