@@ -1,0 +1,247 @@
+[
+ {
+  "chave": "teto",
+  "rede": "tiktok",
+  "data": "2027-01-04",
+  "hora": "10h",
+  "arquivo": "videos/v2/SemanaTeto.mp4",
+  "leve": "videos/v2/leve/SemanaTeto.mp4",
+  "titulo": "O teto da dívida do cartão (parte 1)",
+  "legenda": "Você sabia que existe um teto? 💳 Vale para rotativo e parcelamento da fatura, em dívidas a partir de janeiro de 2024. Manda para quem está pagando o mínimo. #cartaodecredito #rotativo #dividas #direitodoconsumidor #financaspessoais"
+ },
+ {
+  "chave": "boleto5",
+  "rede": "instagram_reel",
+  "data": "2027-01-04",
+  "hora": "12h",
+  "arquivo": "videos/v2/HistoriaBoleto5.mp4",
+  "leve": "videos/v2/leve/HistoriaBoleto5.mp4",
+  "titulo": "Ano novo, boleto novo",
+  "legenda": "Ano novo, boleto novo. 😅 Quem vem, que dia e quanto custa: já anotou o seu janeiro? Valores de exemplo. Manda PLANNER no direct que eu envio a planilha. #contasdejaneiro #organizacaofinanceira #financaspessoais #boleto"
+ },
+ {
+  "chave": "perguntas",
+  "rede": "tiktok",
+  "data": "2027-01-04",
+  "hora": "19h",
+  "arquivo": "videos/v2/SemanaPerguntas.mp4",
+  "leve": "videos/v2/leve/SemanaPerguntas.mp4",
+  "titulo": "3 perguntas para o banco (parte 2)",
+  "legenda": "Salva para usar na hora de ligar para o banco 📌 Qual das 3 você nunca perguntou? 📩 A planilha está no meu Instagram @porquinhonoazul: manda PLANNER lá. #dividas #cartaodecredito #sairdasdividas #portabilidade #financaspessoais"
+ },
+ {
+  "chave": "minimo1",
+  "rede": "tiktok",
+  "data": "2027-01-05",
+  "hora": "10h",
+  "arquivo": "videos/v2/SemanaMinimo1.mp4",
+  "leve": "videos/v2/leve/SemanaMinimo1.mp4",
+  "titulo": "Salário mínimo novo (parte 1)",
+  "legenda": "Você já sabia do valor novo? 👇 Valor bruto, antes do INSS. #salariominimo #salariominimo2027 #clt #financaspessoais #dinheiro",
+  "fonte": [
+   "Decreto 13.219, de 23/12/2026",
+   "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/salario-minimo-aposentadoria-mei-e-investimentos-o-que-muda-a-partir-de-1o-de-janeiro-de-2027/ (01/01/2027)"
+  ]
+ },
+ {
+  "chave": "boleto3",
+  "rede": "instagram_reel",
+  "data": "2027-01-05",
+  "hora": "12h",
+  "arquivo": "videos/v2/HistoriaBoleto3.mp4",
+  "leve": "videos/v2/leve/HistoriaBoleto3.mp4",
+  "titulo": "12x de R$ 100 é cilada?",
+  "legenda": "Só R$ 100... vezes quatro. 🐷 Quantas parcelas você tem hoje? Valores de exemplo. Manda PLANNER no direct que eu envio a planilha. #parcelas #cartaodecredito #financaspessoais #boleto"
+ },
+ {
+  "chave": "minimo2",
+  "rede": "tiktok",
+  "data": "2027-01-05",
+  "hora": "19h",
+  "arquivo": "videos/v2/SemanaMinimo2.mp4",
+  "leve": "videos/v2/leve/SemanaMinimo2.mp4",
+  "titulo": "Para onde vai o aumento (parte 2)",
+  "legenda": "Dívida, reserva ou mercado: para onde vai o seu? 👇 Valores de exemplo, sobre o bruto. 📩 A planilha está no meu Instagram @porquinhonoazul: manda PLANNER lá. #salariominimo2027 #aumento #financaspessoais #orcamento #reservadeemergencia",
+  "fonte": [
+   "Decreto 13.219, de 23/12/2026",
+   "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/salario-minimo-aposentadoria-mei-e-investimentos-o-que-muda-a-partir-de-1o-de-janeiro-de-2027/ (01/01/2027)"
+  ]
+ },
+ {
+  "chave": "desafio7",
+  "rede": "tiktok",
+  "data": "2027-01-06",
+  "hora": "10h",
+  "arquivo": "videos/v2/SemanaDesafio7.mp4",
+  "leve": "videos/v2/leve/SemanaDesafio7.mp4",
+  "titulo": "Desafio 52, episódio 7",
+  "legenda": "Você olharia para R$ 1.755 e desistiria? 🐷 Semana 1 até quinta, 07/01. #desafio52semanas #guardardinheiro #metas2027 #financaspessoais #constancia"
+ },
+ {
+  "chave": "boleto4",
+  "rede": "instagram_reel",
+  "data": "2027-01-06",
+  "hora": "12h",
+  "arquivo": "videos/v2/HistoriaBoleto4.mp4",
+  "leve": "videos/v2/leve/HistoriaBoleto4.mp4",
+  "titulo": "Esqueceu o boleto? + R$ 21",
+  "legenda": "Ele só quer que você esqueça. ⏰ Já pagou multa por esquecimento? Valores de exemplo. Manda PLANNER no direct que eu envio a planilha. #boleto #juros #organizacaofinanceira #financaspessoais"
+ },
+ {
+  "chave": "boleto6",
+  "rede": "tiktok",
+  "data": "2027-01-06",
+  "hora": "19h",
+  "arquivo": "videos/v2/HistoriaBoleto6.mp4",
+  "leve": "videos/v2/leve/HistoriaBoleto6.mp4",
+  "titulo": "Limite novo não é salário novo",
+  "legenda": "Limite novo não é salário novo. Você já recebeu uma oferta dessas? #cartaodecredito #educacaofinanceira #boleto"
+ },
+ {
+  "chave": "mei110",
+  "rede": "tiktok",
+  "data": "2027-01-07",
+  "hora": "10h",
+  "arquivo": "videos/v2/NoticiaMei110.mp4",
+  "leve": "videos/v2/leve/NoticiaMei110.mp4",
+  "titulo": "MEI: R$ 110 mil é tudo seu?",
+  "legenda": "O limite do MEI passou de R$ 81 mil para R$ 110 mil por ano em 2027. É o que entra, não o que sobra. Você separa o dinheiro da loja? 👇 Fonte: Sebrae. #mei #mei2027 #microempreendedor #financaspessoais #dinheiro",
+  "fonte": [
+   "https://agenciasebrae.com.br/economia-e-politica/mei-confira-o-que-muda-em-2027-e-conheca-os-principais-prazos/ (29/12/2026)",
+   "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/salario-minimo-aposentadoria-mei-e-investimentos-o-que-muda-a-partir-de-1o-de-janeiro-de-2027/ (01/01/2027)",
+   "Lei Complementar 238/2026"
+  ]
+ },
+ {
+  "chave": "boleto6",
+  "rede": "instagram_reel",
+  "data": "2027-01-07",
+  "hora": "12h",
+  "arquivo": "videos/v2/HistoriaBoleto6.mp4",
+  "leve": "videos/v2/leve/HistoriaBoleto6.mp4",
+  "titulo": "Limite novo não é salário novo",
+  "legenda": "Limite novo não é salário novo. Você já recebeu uma oferta dessas? Valores de exemplo. Manda PLANNER no direct que eu envio a planilha. #cartaodecredito #educacaofinanceira #boleto"
+ },
+ {
+  "chave": "ir5mil",
+  "rede": "tiktok",
+  "data": "2027-01-07",
+  "hora": "19h",
+  "arquivo": "videos/v2/NoticiaIr5mil.mp4",
+  "leve": "videos/v2/leve/NoticiaIr5mil.mp4",
+  "titulo": "Ganha até R$ 5 mil? Não jogue fora",
+  "legenda": "Não ter imposto a pagar não dispensa, sozinho, a declaração. A Receita ainda vai publicar a regra de 2027. Você guarda os seus papéis? 👇 #impostoderenda #impostoderenda2027 #ir2027 #financaspessoais #dinheiro",
+  "fonte": [
+   "https://www.jb.com.br/editorias/2026/12/04/imposto-de-renda-2027-isento-ate-5-mil-pode-ter-de-declarar.html (04/12/2026)",
+   "https://istoe.com.br/imposto-de-renda-2027-veja-quem-ficara-isento-e-o-que-muda-na-declaracao (29/11/2026)",
+   "Lei 15.270/2025"
+  ]
+ },
+ {
+  "chave": "semana2",
+  "rede": "tiktok",
+  "data": "2027-01-08",
+  "hora": "10h",
+  "arquivo": "videos/v2/DesafioSemana2.mp4",
+  "leve": "videos/v2/leve/DesafioSemana2.mp4",
+  "titulo": "Semana 2 do Desafio: R$ 10",
+  "legenda": "Semana 2 de 52: R$ 10 no pote ✅ Começando hoje? Guarda R$ 15 e entra. Comenta FEITO 🐷 #desafio52semanas #semana2 #guardardinheiro #metas2027 #financaspessoais"
+ },
+ {
+  "chave": "ir5mil",
+  "rede": "instagram_reel",
+  "data": "2027-01-08",
+  "hora": "12h",
+  "arquivo": "videos/v2/NoticiaIr5mil.mp4",
+  "leve": "videos/v2/leve/NoticiaIr5mil.mp4",
+  "titulo": "Ganha até R$ 5 mil? Não jogue fora",
+  "legenda": "Não ter imposto a pagar não dispensa, sozinho, a declaração. A Receita ainda vai publicar a regra de 2027. Você guarda os seus papéis? Manda PLANNER no direct que eu envio a planilha. #impostoderenda #impostoderenda2027 #financaspessoais",
+  "fonte": [
+   "https://www.jb.com.br/editorias/2026/12/04/imposto-de-renda-2027-isento-ate-5-mil-pode-ter-de-declarar.html (04/12/2026)",
+   "https://istoe.com.br/imposto-de-renda-2027-veja-quem-ficara-isento-e-o-que-muda-na-declaracao (29/11/2026)",
+   "Lei 15.270/2025"
+  ]
+ },
+ {
+  "chave": "cartao3",
+  "rede": "tiktok",
+  "data": "2027-01-08",
+  "hora": "19h",
+  "arquivo": "videos/v2/NoticiaCartao3.mp4",
+  "leve": "videos/v2/leve/NoticiaCartao3.mp4",
+  "titulo": "3 faturas no mínimo e o limite cai",
+  "legenda": "A partir de 1º de julho de 2027, quem deixar três ou mais faturas no rotativo em seis meses terá o limite reduzido aos poucos. O banco precisa avisar antes. Fonte: Banco Central, Resolução 610. Você já sabia? #cartaodecredito #rotativo #dividas #financaspessoais #boleto",
+  "fonte": [
+   "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/cartoes-de-credito-terao-novas-regras-partir-de-janeiro (01/01/2027)",
+   "https://atlaspublico.com.br/bcb/noticias/bcb-manda-instituicoes-limitar-aumento-e-reduzir-limite-de-105306 (Resolução BCB 610, de 25/11/2026)"
+  ]
+ },
+ {
+  "chave": "quinze",
+  "rede": "tiktok",
+  "data": "2027-01-09",
+  "hora": "10h",
+  "arquivo": "videos/v2/SemanaQuinze.mp4",
+  "leve": "videos/v2/leve/SemanaQuinze.mp4",
+  "titulo": "R$ 15 por dia (parte 1)",
+  "legenda": "Qual é o seu gasto de todo dia? Multiplica por 30 e conta aqui 👇 Valores de exemplo. #gastosinvisiveis #financaspessoais #economizar #orcamento #dinheiro"
+ },
+ {
+  "chave": "cartao3",
+  "rede": "instagram_reel",
+  "data": "2027-01-09",
+  "hora": "12h",
+  "arquivo": "videos/v2/NoticiaCartao3.mp4",
+  "leve": "videos/v2/leve/NoticiaCartao3.mp4",
+  "titulo": "3 faturas no mínimo e o limite cai",
+  "legenda": "A partir de 1º de julho de 2027, três ou mais faturas no rotativo em seis meses fazem o limite diminuir aos poucos. Fonte: Banco Central, Resolução 610. Manda PLANNER no direct que eu envio a planilha. #cartaodecredito #rotativo #financaspessoais",
+  "fonte": [
+   "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/cartoes-de-credito-terao-novas-regras-partir-de-janeiro (01/01/2027)",
+   "https://atlaspublico.com.br/bcb/noticias/bcb-manda-instituicoes-limitar-aumento-e-reduzir-limite-de-105306 (Resolução BCB 610, de 25/11/2026)"
+  ]
+ },
+ {
+  "chave": "assinaturas",
+  "rede": "tiktok",
+  "data": "2027-01-09",
+  "hora": "19h",
+  "arquivo": "videos/v2/SemanaAssinaturas.mp4",
+  "leve": "videos/v2/leve/SemanaAssinaturas.mp4",
+  "titulo": "Caça às assinaturas (parte 2)",
+  "legenda": "Qual assinatura você nem lembrava que pagava? 👀 📩 A planilha está no meu Instagram @porquinhonoazul: manda PLANNER lá. #assinaturas #gastosinvisiveis #economizar #financaspessoais #organizacaofinanceira"
+ },
+ {
+  "chave": "abono27",
+  "rede": "tiktok",
+  "data": "2027-01-10",
+  "hora": "10h",
+  "arquivo": "videos/v2/NoticiaAbono27.mp4",
+  "leve": "videos/v2/leve/NoticiaAbono27.mp4",
+  "titulo": "Abono salarial 2027: até R$ 1.743",
+  "legenda": "Trabalhou pelo menos 30 dias em 2025? A consulta do abono abre em 5/02, na Carteira de Trabalho Digital. O valor depende dos meses trabalhados. Fonte: Ministério do Trabalho. Manda para quem precisa conferir 👇 #abonosalarial #pis2027 #pispasep #clt #dinheiro",
+  "fonte": [
+   "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/abono-salarial-2027-comeca-a-ser-pago-em-15-de-fevereiro-a-25-4-milhoes-de-trabalhadores (12/12/2026)",
+   "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/abono-salarial-2027-comeca-ser-pago-dia-15-de-fevereiro"
+  ]
+ },
+ {
+  "chave": "planner2",
+  "rede": "instagram_reel",
+  "data": "2027-01-10",
+  "hora": "12h",
+  "arquivo": "videos/v2/PorDentroDoPlanner2.mp4",
+  "leve": "videos/v2/leve/PorDentroDoPlanner2.mp4",
+  "titulo": "R$ 372 para o mês, sumiu no dia 1",
+  "legenda": "R$ 372 para o mês inteiro, e o porquinho gastou tudo no dia 1. 🐷 Valores de exemplo. Quer a planilha? Manda PLANNER no direct. #planilha #organizacaofinanceira #financaspessoais #dinheiro #boleto"
+ },
+ {
+  "chave": "planner2",
+  "rede": "tiktok",
+  "data": "2027-01-10",
+  "hora": "19h",
+  "arquivo": "videos/v2/PorDentroDoPlanner2.mp4",
+  "leve": "videos/v2/leve/PorDentroDoPlanner2.mp4",
+  "titulo": "R$ 372 para o mês, sumiu no dia 1",
+  "legenda": "R$ 372 para o mês inteiro, e o porquinho gastou tudo no dia 1. 🐷 Quanto sobra por dia para você? Valores de exemplo. #planilha #organizacaofinanceira #financaspessoais #dinheiro #boleto"
+ }
+]

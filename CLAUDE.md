@@ -126,6 +126,21 @@ Quem cuida é a thread "Automatizar agendamento semanal dos vídeos".
 - O TikTok Studio agenda até 30 dias à frente, e a legenda agendada não pode ser editada (só apagar e reenviar; com conteúdo comercial, apagar só pelo aplicativo do celular, visto em 28/12). Fonte: https://buffer.com/resources/how-to-schedule-tiktok-posts/
 - Isenção de IR até R$ 5 mil (Lei 15.270/2025) não dispensa automaticamente a declaração. Os limites de 2027 ainda não tinham saído em 28/12: confira na Receita.
 - **1º a 3/01, trocado em 31/12, 2h45 (pedido do dono: "faça pelo outro metodo", sem reconectar a Metricool):** os 6 TikToks (`desafio5`, `boleto5`, `janeiro3`, `limite`, `janeiro`, `ipva2`, 10h e 19h) saem pelo **TikTok Studio**, agendados e conferidos na lista. Os mesmos 6 na Metricool viraram **rascunho: não ative nem apague**, senão saem em dobro. Na Metricool ficam só os 3 Reels das 12h: 1º `desafio`, 2 `boleto1`, 3 `boleto2`. Não recrie nada disso. Para conferir os TikToks, use o perfil público, não o `status` da Metricool.
+- **Semana de 4 a 10/01: pronta em 2/01, ainda NÃO agendada** (o agendamento é no domingo, 3/01, 17h43). Arquivos, legendas, datas, horas e fontes em `producao/rv/agenda_semana_2027-01-04.json` (21 posts); cópias abaixo de 9,2 MB em `videos/v2/leve/` e em `/mnt/project-files/publicar-tiktok/2027-01-04/`. Vale sobre a tabela da "Agenda".
+
+  | Dia | TikTok 10h | Reel 12h | TikTok 19h |
+  |---|---|---|---|
+  | 04/01 | teto | boleto5 | perguntas |
+  | 05/01 | minimo1 | boleto3 | minimo2 |
+  | 06/01 | desafio7 | boleto4 | boleto6 |
+  | 07/01 | mei110 | boleto6 | ir5mil |
+  | 08/01 | semana2 | ir5mil | cartao3 |
+  | 09/01 | quinze | cartao3 | assinaturas |
+  | 10/01 | abono27 | planner2 | planner2 |
+
+  - Novos (versão 3): `cartao3` (limite cai para quem deixa 3 faturas no rotativo em 6 meses, a partir de 1º/07/2027), `ir5mil`, `mei110`, `abono27`, `semana2`. Sobram prontos: `reserva1`/`reserva2` (par), `planner1`, `maisum`, `desafio6`.
+  - Ideias de notícia que ficaram para a próxima: licença-paternidade de 10 dias (Lei 15.371/2026), IPVA de São Paulo a partir de 11/01, teto do INSS (sai em janeiro).
+  - Ambiente de voz: `av` precisa ser menor que 16 (já está no `requirements.txt`), e dois processos de voz só cabem na memória se o segundo começar uns 100 s depois do primeiro. Evite "contracheque" e "dinheiro seu" na fala; escreva "mei" em minúsculas no texto falado.
 - **Cota de janeiro:** com a troca, só 3 dos 20 posts estão usados até 3/01; sobram 17.
 - **TikTok na Metricool:** em 31/12, 20h36, a conexão voltou a ler a conta (nome `porquinhonoazul`, vídeos até 31/12, 10h, 9 seguidores). O motivo para não agendar por lá era essa falta de leitura. A publicação ainda não foi testada depois disso: no domingo, a thread do ciclo semanal decide, dentro dos 17 posts que sobram; o TikTok Studio continua como alternativa.
 
